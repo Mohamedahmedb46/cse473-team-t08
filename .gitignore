@@ -1,0 +1,21 @@
+# Data
+*.npy
+*.npz
+data/
+datasets/
+
+# Checkpoints and model weights
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.env
+
+# OS junk
+.DS_Store
