@@ -16,6 +16,26 @@ class TrainValSplit:
     val_indices: list[int]
 
 
+def stratified_label_subset(labels, fraction: float, seed: int) -> list[int]:
+    """Indices of a class-stratified `fraction` of `labels` (e.g. 10 % of TRAIN labels).
+
+    Used for the label-efficiency experiments: draw it ONCE with a fixed seed,
+    save it as an index file, and reuse the same file for every model and in
+    Milestone 2. Each class contributes round(n_c * fraction) items (at least 1).
+    """
+    by_class: dict[int, list[int]] = {}
+    for i, c in enumerate(labels):
+        by_class.setdefault(int(c), []).append(i)
+
+    chosen: list[int] = []
+    for c in sorted(by_class):
+        members = by_class[c]
+        k = min(len(members), max(1, round(len(members) * fraction)))
+        rng = random.Random(seed * 1000 + c)
+        chosen.extend(rng.sample(members, k))
+    return sorted(chosen)
+
+
 def stratified_train_val_split(
     n_items: int,
     val_fraction: float,

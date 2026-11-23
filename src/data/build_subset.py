@@ -190,7 +190,10 @@ def main() -> None:
                 {"split": "test", "label": label, "wnid": wnid, "source_path": str(path)}
             )
 
-    images = np.stack(all_images, axis=0) if all_images else np.zeros((0, size, size, 3), dtype=np.uint8)
+    if all_images:
+        images = np.stack(all_images, axis=0)
+    else:
+        images = np.zeros((0, size, size, 3), dtype=np.uint8)
     labels = np.array(all_labels, dtype=np.int64)
     splits = np.array(all_splits, dtype="<U5")
 

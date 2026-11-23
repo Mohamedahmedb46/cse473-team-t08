@@ -1,0 +1,28 @@
+# Milestone 1, VAE settings study (Table 1.2): six runs, ONE change at a time
+# from the base, same epoch budget for all.
+#
+# PROPOSED values: the team must agree on the base and justify it in the
+# report. If you change any number here, update the prediction in
+# results/predictions.md BEFORE running, so the prediction matches what is run.
+
+study: vae_settings
+
+base:
+  latent_size: 32
+  beta: 1.0
+  kl_warmup: false     # when true: beta ramps 0 -> beta over warmup_steps
+  warmup_steps: 2000
+  epochs: 30           # identical for every run
+  batch_size: 128
+  lr: 0.001
+  seed: 0
+
+# Each variant changes exactly one setting of `base`. beta = 1 must be among
+# the three beta values (the base already is).
+variants:
+  - {name: z16,      change: {latent_size: 16}}
+  - {name: z64,      change: {latent_size: 64}}
+  - {name: beta0.5,  change: {beta: 0.5}}
+  - {name: beta4,    change: {beta: 4.0}}
+  - {name: warmup,   change: {kl_warmup: true}}
+# run ids follow vae_<name>_s<seed>; the base run is vae_base_s0 (6 runs in total)
