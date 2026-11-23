@@ -1,0 +1,7 @@
+numpy
+Pillow
+PyYAML
+pytest
+# scipy is only needed if you read the devkit meta.mat directly instead of
+# a pre-extracted meta.csv (see src/data/imagenet_meta.py)
+scipy

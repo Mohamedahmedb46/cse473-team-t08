@@ -1,8 +1,8 @@
-# Data
+# Data (anchored to repo root so src/data/ source code isn't excluded)
 *.npy
 *.npz
-data/
-datasets/
+/data/
+/datasets/
 
 # Checkpoints and model weights
 *.pt

@@ -1,0 +1,35 @@
+# Team T08's assigned ImageNet-1k (ILSVRC-2012) classes.
+# label is the integer used in every model, table and confusion matrix.
+# wnid is the ImageNet WordNet ID (the folder name in the raw dataset).
+# Source: Team T08 - Assignment Card.pdf
+classes:
+  - label: 0
+    wnid: n01530575
+    name: brambling
+  - label: 1
+    wnid: n01695060
+    name: Komodo dragon
+  - label: 2
+    wnid: n02106030
+    name: collie
+  - label: 3
+    wnid: n02106166
+    name: Border collie
+  - label: 4
+    wnid: n02233338
+    name: cockroach
+  - label: 5
+    wnid: n02815834
+    name: beaker
+  - label: 6
+    wnid: n02910353
+    name: buckle
+  - label: 7
+    wnid: n03775546
+    name: mixing bowl
+  - label: 8
+    wnid: n04033995
+    name: quilt
+  - label: 9
+    wnid: n12144580
+    name: corn

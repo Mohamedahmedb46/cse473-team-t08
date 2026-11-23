@@ -1,0 +1,40 @@
+# Config for src/data/build_subset.py
+# Paths are left as placeholders — point them at wherever the raw ILSVRC-2012
+# files are mounted (e.g. a Kaggle notebook with the competition data attached,
+# or a local/Drive copy).
+
+classes_file: configs/classes.yaml
+
+paths:
+  # Directory containing one subfolder per WordNet ID of *training* images,
+  # e.g. raw_train_dir/n01530575/xxxxx.JPEG (ILSVRC-2012 train/ layout).
+  raw_train_dir: /path/to/ILSVRC2012/train
+
+  # Directory containing the 50,000 official ILSVRC-2012 *validation* images,
+  # flat, named ILSVRC2012_val_00000001.JPEG ... ILSVRC2012_val_00050000.JPEG.
+  raw_val_dir: /path/to/ILSVRC2012/val
+
+  # Official validation ground truth: one line per image (1-indexed image
+  # order), each line an integer 1-1000 ILSVRC2012_ID. Comes with the
+  # ILSVRC2012 devkit as ILSVRC2012_validation_ground_truth.txt.
+  val_ground_truth: /path/to/ILSVRC2012/devkit/ILSVRC2012_validation_ground_truth.txt
+
+  # Devkit meta file mapping ILSVRC2012_ID (1-1000) to WordNet ID, as
+  # meta_clsloc.mat / meta.mat from the devkit, or a pre-extracted CSV with
+  # columns ilsvrc_id,wnid. build_subset.py accepts either.
+  val_meta: /path/to/ILSVRC2012/devkit/meta.mat
+
+  # Where to write the processed subset (index files + array file).
+  out_dir: data/processed
+
+image:
+  size: 64          # output is size x size, RGB
+  resize_shorter_to: 64   # resize shorter side to this, then center-crop to `size`
+
+split:
+  val_fraction: 0.10   # stratified per class, drawn from the training images
+  seed: 473             # fixed seed -> reproducible TRAIN/VAL split
+
+limits:
+  max_train_per_class: 1300   # ILSVRC-2012 cap; classes with fewer just use all of them
+  test_per_class: 50          # official validation images per class
