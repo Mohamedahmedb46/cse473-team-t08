@@ -1,44 +1,17 @@
-# Config for src/data/build_subset.py
-# Paths are left as placeholders — point them at wherever the raw ILSVRC-2012
-# files are mounted (e.g. a Kaggle notebook with the competition data attached,
-# or a local/Drive copy).
-
 classes_file: configs/classes.yaml
-
-paths:
-  # Directory containing one subfolder per WordNet ID of *training* images,
-  # e.g. raw_train_dir/n01530575/xxxxx.JPEG (ILSVRC-2012 train/ layout).
-  # Kaggle's "ImageNet Object Localization Challenge" dataset: this is
-  # ILSVRC/Data/CLS-LOC/train.
-  raw_train_dir: /path/to/ILSVRC2012/train
-
-  # Directory containing the 50,000 official ILSVRC-2012 *validation* images,
-  # flat, named ILSVRC2012_val_00000001.JPEG ... ILSVRC2012_val_00050000.JPEG.
-  # Kaggle: ILSVRC/Data/CLS-LOC/val.
-  raw_val_dir: /path/to/ILSVRC2012/val
-
-  # How to map validation images to WordNet IDs. Two sources are supported:
-  #   "kaggle" (default, easiest -- no devkit/scipy needed): set
-  #     val_ground_truth to Kaggle's LOC_val_solution.csv and leave val_meta
-  #     unset.
-  #   "devkit": set val_ground_truth to ILSVRC2012_validation_ground_truth.txt
-  #     and val_meta to the devkit's meta.mat (or a pre-extracted
-  #     ilsvrc_id,wnid CSV -- see src/data/imagenet_meta.py).
-  val_source: kaggle
-  val_ground_truth: /path/to/ILSVRC2012/LOC_val_solution.csv
-  val_meta: null  # only needed when val_source: devkit
-
-  # Where to write the processed subset (index files + array file).
-  out_dir: data/processed
-
 image:
-  size: 64          # output is size x size, RGB
-  resize_shorter_to: 64   # resize shorter side to this, then center-crop to `size`
-
-split:
-  val_fraction: 0.10   # stratified per class, drawn from the training images
-  seed: 473             # fixed seed -> reproducible TRAIN/VAL split
-
+  resize_shorter_to: 64
+  size: 64
 limits:
-  max_train_per_class: 1300   # ILSVRC-2012 cap; classes with fewer just use all of them
-  test_per_class: 50          # official validation images per class
+  max_train_per_class: 1300
+  test_per_class: 50
+paths:
+  out_dir: /kaggle/working/processed
+  raw_train_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/train
+  raw_val_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/val
+  val_ground_truth: /kaggle/input/competitions/imagenet-object-localization-challenge/LOC_val_solution.csv
+  val_meta: null
+  val_source: kaggle
+split:
+  seed: 473
+  val_fraction: 0.1
