@@ -8,21 +8,25 @@ classes_file: configs/classes.yaml
 paths:
   # Directory containing one subfolder per WordNet ID of *training* images,
   # e.g. raw_train_dir/n01530575/xxxxx.JPEG (ILSVRC-2012 train/ layout).
+  # Kaggle's "ImageNet Object Localization Challenge" dataset: this is
+  # ILSVRC/Data/CLS-LOC/train.
   raw_train_dir: /path/to/ILSVRC2012/train
 
   # Directory containing the 50,000 official ILSVRC-2012 *validation* images,
   # flat, named ILSVRC2012_val_00000001.JPEG ... ILSVRC2012_val_00050000.JPEG.
+  # Kaggle: ILSVRC/Data/CLS-LOC/val.
   raw_val_dir: /path/to/ILSVRC2012/val
 
-  # Official validation ground truth: one line per image (1-indexed image
-  # order), each line an integer 1-1000 ILSVRC2012_ID. Comes with the
-  # ILSVRC2012 devkit as ILSVRC2012_validation_ground_truth.txt.
-  val_ground_truth: /path/to/ILSVRC2012/devkit/ILSVRC2012_validation_ground_truth.txt
-
-  # Devkit meta file mapping ILSVRC2012_ID (1-1000) to WordNet ID, as
-  # meta_clsloc.mat / meta.mat from the devkit, or a pre-extracted CSV with
-  # columns ilsvrc_id,wnid. build_subset.py accepts either.
-  val_meta: /path/to/ILSVRC2012/devkit/meta.mat
+  # How to map validation images to WordNet IDs. Two sources are supported:
+  #   "kaggle" (default, easiest -- no devkit/scipy needed): set
+  #     val_ground_truth to Kaggle's LOC_val_solution.csv and leave val_meta
+  #     unset.
+  #   "devkit": set val_ground_truth to ILSVRC2012_validation_ground_truth.txt
+  #     and val_meta to the devkit's meta.mat (or a pre-extracted
+  #     ilsvrc_id,wnid CSV -- see src/data/imagenet_meta.py).
+  val_source: kaggle
+  val_ground_truth: /path/to/ILSVRC2012/LOC_val_solution.csv
+  val_meta: null  # only needed when val_source: devkit
 
   # Where to write the processed subset (index files + array file).
   out_dir: data/processed

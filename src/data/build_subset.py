@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for `
 from src.data.imagenet_meta import (  # noqa: E402
     load_ilsvrc_id_to_wnid,
     load_val_ground_truth,
+    load_val_wnids_from_kaggle_csv,
     val_image_name,
 )
 from src.data.preprocessing import load_and_preprocess  # noqa: E402
@@ -75,21 +76,32 @@ def find_train_files(raw_train_dir: Path, wnid: str, limit: int) -> list[Path]:
 def build_test_index(
     classes: list[dict],
     raw_val_dir: Path,
+    val_source: str,
     ground_truth_path: Path,
-    meta_path: Path,
+    meta_path: Path | None,
     per_class_limit: int,
 ) -> dict[str, list[Path]]:
     """Return {wnid: [paths of its official-validation images]} for our classes."""
-    ilsvrc_id_to_wnid = load_ilsvrc_id_to_wnid(meta_path)
-    ground_truth = load_val_ground_truth(ground_truth_path)  # index i -> ilsvrc_id of image i+1
-
     our_wnids = {c["wnid"] for c in classes}
     by_class: dict[str, list[Path]] = {w: [] for w in our_wnids}
 
-    for i, ilsvrc_id in enumerate(ground_truth):
-        wnid = ilsvrc_id_to_wnid.get(ilsvrc_id)
-        if wnid in our_wnids and len(by_class[wnid]) < per_class_limit:
-            by_class[wnid].append(raw_val_dir / val_image_name(i + 1))
+    if val_source == "kaggle":
+        # {filename: wnid}, e.g. {"ILSVRC2012_val_00000001.JPEG": "n01751748", ...}
+        filename_to_wnid = load_val_wnids_from_kaggle_csv(ground_truth_path)
+        for filename, wnid in sorted(filename_to_wnid.items()):
+            if wnid in our_wnids and len(by_class[wnid]) < per_class_limit:
+                by_class[wnid].append(raw_val_dir / filename)
+    elif val_source == "devkit":
+        if meta_path is None:
+            raise ValueError("val_source: devkit requires paths.val_meta to be set")
+        ilsvrc_id_to_wnid = load_ilsvrc_id_to_wnid(meta_path)
+        ground_truth = load_val_ground_truth(ground_truth_path)  # index i -> ilsvrc_id of image i+1
+        for i, ilsvrc_id in enumerate(ground_truth):
+            wnid = ilsvrc_id_to_wnid.get(ilsvrc_id)
+            if wnid in our_wnids and len(by_class[wnid]) < per_class_limit:
+                by_class[wnid].append(raw_val_dir / val_image_name(i + 1))
+    else:
+        raise ValueError(f"Unknown val_source {val_source!r}, expected 'kaggle' or 'devkit'")
 
     for wnid, paths in by_class.items():
         if len(paths) < per_class_limit:
@@ -114,8 +126,10 @@ def main() -> None:
 
     raw_train_dir = Path(cfg["paths"]["raw_train_dir"])
     raw_val_dir = Path(cfg["paths"]["raw_val_dir"])
+    val_source = cfg["paths"].get("val_source", "kaggle")
     val_ground_truth = Path(cfg["paths"]["val_ground_truth"])
-    val_meta = Path(cfg["paths"]["val_meta"])
+    val_meta = cfg["paths"].get("val_meta")
+    val_meta = Path(val_meta) if val_meta else None
     out_dir = repo_root / cfg["paths"]["out_dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -132,9 +146,9 @@ def main() -> None:
     index_rows: list[dict] = []
     rejected_rows: list[dict] = []
 
-    print(f"Building TEST index from official ILSVRC-2012 validation set...")
+    print(f"Building TEST index from official ILSVRC-2012 validation set ({val_source})...")
     test_paths_by_class = build_test_index(
-        classes, raw_val_dir, val_ground_truth, val_meta, test_per_class
+        classes, raw_val_dir, val_source, val_ground_truth, val_meta, test_per_class
     )
 
     for cls in classes:
