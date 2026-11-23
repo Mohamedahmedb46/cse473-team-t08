@@ -1,7 +1,13 @@
+# Runtime dependencies (Colab and Kaggle already ship torch/torchvision/matplotlib/scikit-learn;
+# only install them yourself on a local machine, picking the build for your GPU:
+# https://pytorch.org/get-started/locally/).
 numpy
 Pillow
 PyYAML
-pytest
-# scipy is only needed if you read the devkit meta.mat directly instead of
-# a pre-extracted meta.csv (see src/data/imagenet_meta.py)
+matplotlib
+scikit-learn   # t-SNE, metrics (macro-F1)
+pandas
+tqdm
+# scipy is only needed to read the devkit's meta.mat (val_source: devkit), see
+# src/data/imagenet_meta.py
 scipy

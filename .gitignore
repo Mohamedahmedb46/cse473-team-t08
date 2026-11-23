@@ -1,21 +1,39 @@
-# Data (anchored to repo root so src/data/ source code isn't excluded)
+# Data: never commit images or arrays (ImageNet terms forbid redistribution).
+# Anchored to the repo root so source folders like src/data/ are not excluded.
 *.npy
 *.npz
 /data/
 /datasets/
 
-# Checkpoints and model weights
+# Checkpoints and model weights: keep on Drive, list hashes in results/checkpoints.csv
 *.pt
 *.pth
 *.ckpt
-checkpoints/
+*.safetensors
+*.h5
+/checkpoints/
+
+# Secrets
+.env
+kaggle.json
+*.token
 
 # Python
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
+.venv/
 venv/
-.env
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experiment-tracker / tool output (run records in results/runs/ ARE committed)
+wandb/
+lightning_logs/
+events.out.tfevents.*
+results/runs/*.tmp
 
 # OS junk
 .DS_Store
+Thumbs.db

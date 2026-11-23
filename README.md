@@ -1,65 +1,113 @@
 # Team T08 — Learning ImageNet Representations with VAEs and GANs
 
-CSE473 Computational Intelligence, Fall 2026.
+CSE473 Computational Intelligence, Fall 2026, Ain Shams University.
+Unsupervised representation learning (a convolutional VAE, later a VAE-GAN) on ten ImageNet
+classes, then using it for classification and generation. Rules and deliverables are in the
+project brief; how we work together is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Classes
-brambling, Komodo dragon, collie, Border collie, cockroach, beaker, buckle, mixing bowl, quilt, corn.
+| Label | WordNet ID | Class |
+|---|---|---|
+| 0 | n01530575 | brambling |
+| 1 | n01695060 | Komodo dragon |
+| 2 | n02106030 | collie |
+| 3 | n02106166 | Border collie |
+| 4 | n02233338 | cockroach |
+| 5 | n02815834 | beaker |
+| 6 | n02910353 | buckle |
+| 7 | n03775546 | mixing bowl |
+| 8 | n04033995 | quilt |
+| 9 | n12144580 | corn |
+
+(Source of truth: `configs/classes.yaml`.)
 
 ## Repo layout
-- `src/` — all source code (data pipeline, VAE, classifiers, training scripts)
-- `tests/` — unit tests
-- `configs/` — run configuration files (YAML/JSON)
-- `results/` — output tables (CSV), figures, run records (`results/runs/`), predictions log, checkpoint hashes
-- `notebooks/` — exploratory/Colab notebooks
-- `report/` — the milestone report PDFs
+```
+src/
+  data/         subset builder, preprocessing, splits, dataset loading
+  models/       VAE, VAE-GAN, classifiers (one module per family)
+  training/     training loops / entry points
+  evaluation/   metrics and the evaluator registry
+  reporting/    tables from run records, contribution report
+  utils/        seeding, run records, resumable checkpoints, SHA-256 registry
+scripts/        command-line entry points (see below)
+configs/        YAML settings (classes, subset build, VAE ablation)
+splits/         small committed index files (which image is in which split)
+results/
+  runs/         one JSON record per training run (failed ones too)
+  tables/       CSV tables, generated from runs/
+  figures/      figures used in the reports
+  predictions.md  predictions written BEFORE each main study
+  checkpoints.csv model weights on Drive + their SHA-256
+notebooks/      00 build subset (Kaggle), 01 Colab setup
+report/         milestone report PDFs, contribution report output
+tests/          unit tests (no real data needed)
+```
 
 ## Setup
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt     # Colab/Kaggle already have torch; locally install it yourself
+python -m pytest && ruff check .
 ```
 
 ## Rebuilding the dataset
-Raw ImageNet files are never committed to this repo (see `.gitignore`) — you
-rebuild the subset locally/in Colab/in Kaggle from your own copy of
-ILSVRC-2012.
+Raw ImageNet is never committed. We build from the free Kaggle competition
+[ImageNet Object Localization Challenge](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/data)
+(accept its rules; Internet in a notebook requires a phone-verified Kaggle account).
 
-1. Accept the ImageNet terms of access and get ILSVRC-2012. Easiest: join the
-   free ["ImageNet Object Localization Challenge"](https://www.kaggle.com/competitions/imagenet-object-localization-challenge/data)
-   on Kaggle (no approval wait) and attach it to a Kaggle notebook. It also
-   works via [image-net.org](https://image-net.org/download.php) or the
-   Hugging Face [`ILSVRC/imagenet-1k`](https://huggingface.co/datasets/ILSVRC/imagenet-1k)
-   dataset (both require requesting/accepting access first).
-2. Get the validation ground truth. With the Kaggle dataset this is already
-   included as `LOC_val_solution.csv` (default `val_source: kaggle` in
-   `configs/subset.yaml`). With image-net.org/the official devkit, use
-   `ILSVRC2012_validation_ground_truth.txt` + `meta.mat` and set
-   `val_source: devkit` instead (see `src/data/imagenet_meta.py`).
-3. Edit `configs/subset.yaml`: point `paths.raw_train_dir`, `paths.raw_val_dir`,
-   and `paths.val_ground_truth` (and `paths.val_meta` if using `devkit`) at
-   your copies.
-4. Run:
+1. In a Kaggle notebook, add the competition as an input and turn Internet on.
+2. Open `notebooks/00_build_subset_kaggle.ipynb` (or run the same cells by hand): it clones this
+   repo, then runs
    ```bash
    python src/data/build_subset.py --config configs/subset.yaml
    ```
+3. Output in `/kaggle/working/processed/`: `images.npz` (about 138 MB), `index.csv`, `rejected.csv`.
+   Expected: **train 11,700 / val 1,300 / test 500, 0 rejected**.
+4. Copy `index.csv` to `splits/subset_index.csv` and commit it; put `images.npz` in the team Drive
+   folder under `data/`.
+5. Draw the fixed 10 % labelled subset once and commit it:
+   `python scripts/make_label_subset.py --npz <images.npz>`
 
-This reads the 10 assigned classes from `configs/classes.yaml`, converts
-each image to 64×64 RGB (resize shorter side to 64, then center-crop — see
-`src/data/preprocessing.py` for why), and writes to `paths.out_dir`
-(default `data/processed/`, gitignored):
-- `images.npz` — all images/labels/split arrays, meant to be copied into a
-  Colab session and loaded fully into memory (should stay well under 200 MB).
-- `index.csv` — one row per image: split, label, wnid, source path.
-- `rejected.csv` — any file that failed to load/convert, with the reason.
+How images are processed: convert to RGB (grayscale/CMYK handled), resize the shorter side to 64
+with Lanczos, center-crop to 64×64 (`src/data/preprocessing.py`). TRAIN/VAL: a stratified 10 %
+per-class split of the training images with seed 473 (`src/data/splits.py`). TEST: the 50 official
+ILSVRC-2012 validation images per class, labelled from the official ground truth.
 
-TRAIN/VAL come from each class's training folder, split per class with a
-fixed seed (10% stratified VAL, see `src/data/splits.py`); TEST is always
-the 50 official ILSVRC-2012 validation images per class, identified via the
-devkit ground truth (`src/data/imagenet_meta.py`).
+## Training on Colab
+Open `notebooks/01_colab_setup.ipynb` at the start of each session: it mounts Drive, clones/pulls
+the repo, copies `images.npz` to the local disk and loads it into memory. Training scripts must
+resume from the newest checkpoint on Drive, since free sessions can end without warning:
 
-Run the unit tests (synthetic images only, no raw ImageNet data needed):
-```bash
-python -m pytest tests/
+```python
+from src.utils.run_record import RunRecord
+from src.utils.checkpoint import resume_if_possible, save_checkpoint
+from src.utils.seed import set_seed
+
+set_seed(cfg["seed"])
+record = RunRecord.open(run_id, study="vae_settings", config=cfg, seed=cfg["seed"])
+state = resume_if_possible(ckpt_dir, model=model, optimizer=opt, scheduler=sched)
+with record.session():                    # times the session; marks the run failed on errors
+    ...                                   # train; save_checkpoint(...) regularly
+    record.update_metrics({...}); record.finish()
 ```
 
 ## Reproducing a result
-TODO: how to run one table's generation script end to end.
+1. Get the data as above and put `images.npz` where the scripts expect it (`data/processed/`).
+2. Every number in a table comes from a run record: `python scripts/make_tables.py` rebuilds
+   `results/tables/<study>.csv` from `results/runs/*.json`.
+3. To re-evaluate a model listed in `results/checkpoints.csv`:
+   ```bash
+   python scripts/evaluate_checkpoint.py --run-id <run_id> --checkpoint <file> --split val
+   ```
+   It verifies the file's SHA-256 against the listed hash first.
+4. Register a new checkpoint (after uploading it to Drive):
+   `python scripts/hash_checkpoint.py <file> --model vae --run-id <run_id> --url <drive link>`
+5. Contribution table and weekly-commit chart for the report:
+   `python scripts/contribution_report.py`
+
+## Status
+- [x] Dataset builder, splits, tests
+- [x] Run records, resumable checkpoints, checkpoint hashing, table generation, contribution report
+- [ ] Convolutional VAE and the six-run settings study (`configs/vae/ablation.yaml`)
+- [ ] Latent-space analysis; probes, fine-tuning, baselines, label efficiency
+- [ ] Milestone 1 report, then Milestone 2

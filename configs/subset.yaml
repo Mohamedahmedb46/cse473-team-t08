@@ -1,17 +1,35 @@
+# Config for src/data/build_subset.py  (python src/data/build_subset.py --config configs/subset.yaml)
+# The paths below are the Kaggle notebook layout for the competition
+# "ImageNet Object Localization Challenge" added as an input. On another
+# machine, change them to wherever your raw ILSVRC-2012 copy lives.
+
 classes_file: configs/classes.yaml
+
+paths:
+  # train/<wnid>/*.JPEG, one folder per class (up to 1,300 images each)
+  raw_train_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/train
+  # the 50,000 official validation images, flat: ILSVRC2012_val_00000001.JPEG ...
+  raw_val_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/val
+
+  # How validation images are mapped to WordNet IDs:
+  #   kaggle: val_ground_truth = LOC_val_solution.csv (val_meta unused)
+  #   devkit: val_ground_truth = ILSVRC2012_validation_ground_truth.txt and
+  #           val_meta = meta.mat (or an ilsvrc_id,wnid CSV); see src/data/imagenet_meta.py
+  val_source: kaggle
+  val_ground_truth: /kaggle/input/competitions/imagenet-object-localization-challenge/LOC_val_solution.csv
+  val_meta: null
+
+  # Output: images.npz (+ index.csv, rejected.csv). Gitignored: never commit it.
+  out_dir: /kaggle/working/processed
+
 image:
-  resize_shorter_to: 64
-  size: 64
+  size: 64                # output is size x size RGB
+  resize_shorter_to: 64   # resize shorter side to this, then center-crop (src/data/preprocessing.py)
+
+split:
+  val_fraction: 0.10      # stratified per class, taken from the training images
+  seed: 473               # fixed: the TRAIN/VAL split must be reproducible
+
 limits:
   max_train_per_class: 1300
   test_per_class: 50
-paths:
-  out_dir: /kaggle/working/processed
-  raw_train_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/train
-  raw_val_dir: /kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/val
-  val_ground_truth: /kaggle/input/competitions/imagenet-object-localization-challenge/LOC_val_solution.csv
-  val_meta: null
-  val_source: kaggle
-split:
-  seed: 473
-  val_fraction: 0.1
