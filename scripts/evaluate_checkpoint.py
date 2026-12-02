@@ -24,14 +24,8 @@ from src.data.dataset import load_subset  # noqa: E402
 from src.evaluation.registry import get_evaluator  # noqa: E402
 from src.utils.hashing import read_checkpoint_rows, sha256_file  # noqa: E402
 
-try:
-    import src.evaluation.vae_evaluator  # noqa: F401  (registers the "vae" evaluator)
-    # Import further model families' evaluator modules here as they're added, e.g.:
-    # import src.evaluation.classifier_evaluator  # noqa: F401
-except ImportError as exc:
-    print(f"warning: a model family's evaluator failed to import ({exc}); "
-          "its model type won't be evaluable until that dependency is installed",
-          file=sys.stderr)
+# Import each model family's module here so its evaluator registers itself, e.g.:
+# import src.models.vae  # noqa: F401
 
 
 def main() -> None:

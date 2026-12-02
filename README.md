@@ -76,22 +76,20 @@ ILSVRC-2012 validation images per class, labelled from the official ground truth
 ## Training on Colab
 Open `notebooks/01_colab_setup.ipynb` at the start of each session: it mounts Drive, clones/pulls
 the repo, copies `images.npz` to the local disk and loads it into memory. Training scripts must
-resume from the newest checkpoint on Drive, since free sessions can end without warning — see
-`src/training/train_vae.py` for the pattern (`RunRecord` + `resume_if_possible`/`save_checkpoint`).
+resume from the newest checkpoint on Drive, since free sessions can end without warning:
 
-### VAE settings study (Table 1.2)
-`src/models/vae.py` (convolutional encoder/decoder, reparameterization, β·KL loss, KL warm-up,
-active-unit diagnostic) and `src/training/train_vae.py` (the training loop + required VAL metrics)
-implement the six-run ablation in `configs/vae/ablation.yaml`. Run it from
-`notebooks/02_train_vae.ipynb`, or directly:
-```bash
-python -m src.training.train_vae --config configs/vae/ablation.yaml \
-    --variant base --npz data/processed/images.npz --ckpt-root checkpoints
+```python
+from src.utils.run_record import RunRecord
+from src.utils.checkpoint import resume_if_possible, save_checkpoint
+from src.utils.seed import set_seed
+
+set_seed(cfg["seed"])
+record = RunRecord.open(run_id, study="vae_settings", config=cfg, seed=cfg["seed"])
+state = resume_if_possible(ckpt_dir, model=model, optimizer=opt, scheduler=sched)
+with record.session():                    # times the session; marks the run failed on errors
+    ...                                   # train; save_checkpoint(...) regularly
+    record.update_metrics({...}); record.finish()
 ```
-`--variant` is `base` or one of the variants named in the config (`z16`, `z64`, `beta0.5`, `beta4`,
-`warmup`). Re-running the same command resumes from that run's last checkpoint. Each run writes its
-Table 1.2 metrics (reconstruction error, KL, negative ELBO at β=1, active units, training time, peak
-GPU memory) to `results/runs/<run_id>.json`.
 
 ## Reproducing a result
 1. Get the data as above and put `images.npz` where the scripts expect it (`data/processed/`).
@@ -110,7 +108,6 @@ GPU memory) to `results/runs/<run_id>.json`.
 ## Status
 - [x] Dataset builder, splits, tests
 - [x] Run records, resumable checkpoints, checkpoint hashing, table generation, contribution report
-- [x] Convolutional VAE model + training script for the six-run settings study — **not yet run** on
-  the real dataset; do that next, then pick the VAE by a stated VAL criterion
+- [ ] Convolutional VAE and the six-run settings study (`configs/vae/ablation.yaml`)
 - [ ] Latent-space analysis; probes, fine-tuning, baselines, label efficiency
 - [ ] Milestone 1 report, then Milestone 2
