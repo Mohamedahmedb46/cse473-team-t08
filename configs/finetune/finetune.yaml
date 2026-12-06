@@ -1,0 +1,34 @@
+# Fine-tuned encoder (Milestone 1, classifier #2): the autoencoder's encoder + a head,
+# every weight trained with cross-entropy. Tuning: at most 8 trials at 100 % labels, on VAL.
+# The chosen trial is then reused UNCHANGED at 10 % labels with seeds 0, 1, 2.
+#
+# SHARED RULES -- must be identical for every classifier (agree with Mostafa / Diab):
+# max_steps, eval_every, patience, batch_size, augmentation. Change them only together.
+
+study: finetune
+
+base:
+  head: mlp            # "linear" or "mlp" (one hidden layer + ReLU). Same head as the baseline!
+  hidden: 128
+  dropout: 0.0
+  lr: 0.001            # head learning rate
+  encoder_lr_mult: 1.0 # encoder lr = lr * this (0.1 = gentler on the pretrained weights)
+  weight_decay: 0.0
+  batch_size: 64
+  max_steps: 3000      # SHARED: same maximum number of weight updates for everyone
+  eval_every: 100      # SHARED: VAL check interval, in steps
+  patience: 5          # SHARED: stop after this many VAL checks without improvement
+  augment: true        # SHARED: random flip + random shift (src/data/augment.py)
+  seed: 0
+
+# Up to 8 trials, each = base + the listed changes. Report ALL of them.
+trials:
+  - {name: t1, change: {}}
+  - {name: t2, change: {encoder_lr_mult: 0.1}}
+  - {name: t3, change: {lr: 0.0003}}
+  - {name: t4, change: {lr: 0.0003, encoder_lr_mult: 0.1}}
+  - {name: t5, change: {dropout: 0.3}}
+  - {name: t6, change: {weight_decay: 0.0001}}
+  - {name: t7, change: {head: linear}}
+  - {name: t8, change: {hidden: 256, dropout: 0.3}}
+# run ids: ft_<trial>_p<label percent>_s<seed>, e.g. ft_t2_p100_s0, ft_t2_p10_s1
