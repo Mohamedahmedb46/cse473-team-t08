@@ -36,3 +36,26 @@ posterior collapse (inactive units) and blurry samples; KL warm-up is a known mi
 because it lets the model first learn informative latents under a weak KL penalty
 before the penalty is ramped up to its target value.
 **Result (fill in after):** TBD
+
+### Fine-tuned encoder vs. frozen probe and supervised baseline — 2026-12-06 — Abobakr
+**Prediction:**
+1. At 100 % labels, the fine-tuned encoder will beat the supervised baseline (same network,
+   random start) on VAL macro-F1, but only by a small margin (a few points), because 11,700
+   labels are enough for the baseline to learn useful features on its own.
+2. At 10 % labels, the gap over the supervised baseline will be clearly larger than at 100 %,
+   larger than the seed standard deviations. The fine-tuned encoder will lose less
+   performance going from 100 % to 10 % than the baseline does.
+3. The fine-tuned encoder will beat the frozen linear probe at both label fractions, because
+   letting the labels adjust the encoder turns reconstruction features into class features.
+4. The fine-tuned encoder will reach its best VAL score in fewer steps than the baseline.
+5. In tuning, a smaller encoder learning rate (trials t2/t4) will match or beat training the
+   encoder at the full learning rate, and the MLP head will slightly beat the linear head (t7).
+
+**Reasoning:** The autoencoder learned from all 11,700 TRAIN pictures without labels, so its
+encoder already captures colour, shape and layout. That head start matters most when labels
+are scarce, and matters less when there are enough labels to learn those features from scratch.
+But reconstruction rewards keeping every pixel detail, not separating classes, so the frozen
+features alone should be weaker than features the labels are allowed to adjust. A gentler
+encoder learning rate should protect the pretrained features from being overwritten early.
+
+**Result (fill in after):** ...
