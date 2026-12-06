@@ -1,1 +1,5 @@
 model,run_id,storage_url,sha256,notes
+finetune,ft_t5_p100_s0,https://drive.google.com/file/d/1Wb7gB_gE03XfWBbJpQ4YPumwhap_K-Ik/view,cd29d0d5f6916f9960f114ea364268ef58aef22e35b2c8d5e79fda58c63ec49b,best-on-VAL weights
+finetune,ft_t5_p10_s0,https://drive.google.com/file/d/1q83lkpsiKo3W9rt2z_g9WT2iNzYsD0mH/view,e52d299048fe51fdc20757ffb0892ec9050c5da8922b5a3104d715f9cba30125,best-on-VAL weights
+finetune,ft_t5_p10_s1,https://drive.google.com/file/d/1ZX9xEu3j_VzRogv_9RyHMYUKoxpjCgaL/view,9f96ebf17f5503c0a45cab9dd0be581c5525ca6f0c59d88cd0909e76f8bfeb71,best-on-VAL weights
+finetune,ft_t5_p10_s2,https://drive.google.com/file/d/1ggD1SGfNbSDEhuynI9Sj4r2Mt6lnNnlb/view,5b3176e81b481f0c727c7de6f192b939d541d183ea32ecc550b4996e97b5c57f,best-on-VAL weights

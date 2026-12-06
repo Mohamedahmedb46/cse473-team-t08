@@ -58,4 +58,18 @@ But reconstruction rewards keeping every pixel detail, not separating classes, s
 features alone should be weaker than features the labels are allowed to adjust. A gentler
 encoder learning rate should protect the pretrained features from being overwritten early.
 
-**Result (fill in after):** ...
+
+- 
+  - A smaller encoder learning rate hurt a lot. VAL macro-F1 was 0.541 for t2 vs.
+    0.624 for t1, and 0.506 for t4 vs. 0.599 for t3.
+  - The reconstruction features must change substantially to become class features.
+    Protecting them only slowed that down.
+  - The MLP head beat the linear head only with dropout: t5 scored 0.652 vs. 0.639 for
+    t7, but t1 without dropout scored 0.624.
+- **Chosen setting: t5** (MLP head, 128 hidden units, dropout 0.3).
+  - 100 %: VAL macro-F1 0.652 and TEST 0.593.
+  - 10 %, 3 seeds: VAL 0.450 ± 0.009 and TEST 0.430 ± 0.014.
+- **#1–#4: pending.** They need the supervised baseline (Mostafa) and linear probe
+  (Diab) numbers.
+  - For #4, compare best steps: the fine-tuned encoder reached its best at step 2,900
+    at 100 % and at steps 400–800 at 10 %.
