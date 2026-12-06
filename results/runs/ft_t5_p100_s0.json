@@ -1,5 +1,5 @@
 {
-  "commit": "93e7719eb7ea8dcfc0c15420e409700a4d4241f7-dirty",
+  "commit": "7cb1e9e4b0505f2df280cbe9a77022dc67818672-dirty",
   "config": {
     "augment": true,
     "batch_size": 64,
@@ -237,8 +237,10 @@
     "n_params": 1773162,
     "steps_run": 3000,
     "stopped_early": false,
+    "test_acc": 0.602,
+    "test_macro_f1": 0.5929155172475766,
     "val_acc": 0.6546153846153846,
-    "val_loss": 1.085313342167781,
+    "val_loss": 1.0853133788475624,
     "val_macro_f1": 0.6518353033651951
   },
   "notes": "",
@@ -252,10 +254,16 @@
       "gpu": "Tesla T4",
       "seconds": 36.259,
       "started": "2026-12-06T20:29:30+00:00"
+    },
+    {
+      "commit": "7cb1e9e4b0505f2df280cbe9a77022dc67818672-dirty",
+      "gpu": "cpu",
+      "seconds": 3.874,
+      "started": "2026-12-06T20:40:42+00:00"
     }
   ],
   "status": "completed",
   "study": "finetune",
-  "training_time_s": 36.259,
-  "updated": "2026-12-06T20:30:07+00:00"
+  "training_time_s": 40.133,
+  "updated": "2026-12-06T20:40:48+00:00"
 }
