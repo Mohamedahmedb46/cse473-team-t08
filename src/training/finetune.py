@@ -5,8 +5,9 @@
         --ae-ckpt <Drive>/checkpoints/Marwan/best_autoencoder.pth --ckpt-root <Drive>/checkpoints
 
     # the chosen trial at 10 % labels, one seed (run it for seeds 0, 1, 2)
-    python -m src.training.finetune --trial t2 --label-subset splits/train_labelled_10pct_seed473.csv \
-        --seed 1 --npz ... --ae-ckpt ... --ckpt-root ...
+    python -m src.training.finetune --trial t2 --seed 1 \
+        --label-subset splits/train_labelled_10pct_seed473.csv \
+        --npz ... --ae-ckpt ... --ckpt-root ...
 
 Rules baked in: counts STEPS not epochs (max_steps); early stopping on VAL macro-F1; the
 chosen checkpoint is the best VAL one; TEST is only touched with --eval-test, which you run
@@ -173,7 +174,8 @@ def main() -> None:
     p.add_argument("--ae-ckpt", type=Path, required=True, help="Marwan's best_autoencoder.pth")
     p.add_argument("--ckpt-root", type=Path, default=Path("checkpoints"))
     p.add_argument("--label-subset", type=Path, default=None,
-                   help="splits/train_labelled_10pct_seed473.csv for the 10 %% runs; omit for 100 %%")
+                   help="splits/train_labelled_10pct_seed473.csv for the 10 %% runs; "
+                        "omit for 100 %%")
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--runs-dir", type=Path, default=Path("results/runs"))
     p.add_argument("--eval-test", action="store_true",
@@ -201,7 +203,8 @@ def main() -> None:
     data = train(cfg, run_id, train_x, train_y, val_x, val_y, args.ckpt_root / run_id,
                  args.runs_dir, args.ae_ckpt, test_xy=test_xy, label_percent=percent)
     m = data["metrics"]
-    print(f"status={data['status']} val_acc={m['val_acc']:.4f} val_macro_f1={m['val_macro_f1']:.4f} "
+    print(f"status={data['status']} val_acc={m['val_acc']:.4f} "
+          f"val_macro_f1={m['val_macro_f1']:.4f} "
           f"best_step={m['best_step']} steps_run={m['steps_run']}")
 
 
