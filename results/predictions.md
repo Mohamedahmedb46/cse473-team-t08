@@ -106,4 +106,28 @@ from the run records it is 0.008.)
 features from the labels alone. With many labels that is possible; with 117 per class it
 overfits quickly, so the head start from the autoencoder should matter most there.
 
-**Result (fill in after):** ...
+**Result (filled in 2026-12-07):**
+Chosen setting: **b1** (MLP head, 128 hidden units, no dropout, lr 0.001), the highest
+VAL macro-F1 of 8 trials. The 10 % rows are mean ± sample SD over seeds 0, 1, 2.
+
+| Macro-F1 | Baseline (b1) | Fine-tuned (t5) |
+|---|---|---|
+| 100 % VAL / TEST | 0.634 / 0.576 | 0.652 / 0.593 |
+| 10 % VAL | 0.435 ± 0.014 | 0.450 ± 0.009 |
+| 10 % TEST | 0.410 ± 0.020 | 0.430 ± 0.008 |
+
+- **#1: right.** The baseline came within 1.8 points of the fine-tuned encoder at 100 %
+  (1.7 on TEST).
+- **#2: mostly wrong.**
+  - The baseline is below the fine-tuned encoder at 10 %, but only by 1.5 points on VAL
+    (just above the larger SD, 0.014) and 1.9 on TEST (not above the larger SD, 0.020).
+  - It did not lose more going from 100 % to 10 %: −19.8 points vs. −20.2 for the
+    fine-tuned encoder on VAL (−16.6 vs. −16.3 on TEST).
+- **#3: half right.**
+  - Steps: at 10 % the baseline needed more steps to peak (700–1000 vs. 400–800); at
+    100 % it did not (b1 peaked at 2,700, t5 at 2,900).
+  - Dropout: wrong. Dropout 0.3 did not help the baseline (b2 0.627 vs. b1 0.634), while
+    it was the best change for the fine-tuned encoder (+2.8).
+- Also: lr 0.003 was unstable from a random start (b5: 0.464), and weight decay 0.001 held
+  it back (b8: 0.598). The other six trials were within 1.5 points of each other, which is
+  within single-seed noise.
