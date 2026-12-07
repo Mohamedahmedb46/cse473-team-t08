@@ -107,7 +107,8 @@ def load_checkpoint(
         np.random.set_state(rng["numpy"])
         torch.set_rng_state(rng["torch"].cpu())
         if rng.get("cuda") is not None and torch.cuda.is_available():
-            torch.cuda.set_rng_state_all(rng["cuda"])
+            # map_location may have moved these to the GPU; PyTorch needs them on the CPU
+            torch.cuda.set_rng_state_all([s.cpu() for s in rng["cuda"]])
     return {"epoch": state["epoch"], "step": state["step"], "extra": state["extra"]}
 
 

@@ -3,3 +3,7 @@ finetune,ft_t5_p100_s0,https://drive.google.com/file/d/1Wb7gB_gE03XfWBbJpQ4YPumw
 finetune,ft_t5_p10_s0,https://drive.google.com/file/d/1q83lkpsiKo3W9rt2z_g9WT2iNzYsD0mH/view,e52d299048fe51fdc20757ffb0892ec9050c5da8922b5a3104d715f9cba30125,best-on-VAL weights
 finetune,ft_t5_p10_s1,https://drive.google.com/file/d/1ZX9xEu3j_VzRogv_9RyHMYUKoxpjCgaL/view,9f96ebf17f5503c0a45cab9dd0be581c5525ca6f0c59d88cd0909e76f8bfeb71,best-on-VAL weights
 finetune,ft_t5_p10_s2,https://drive.google.com/file/d/1ggD1SGfNbSDEhuynI9Sj4r2Mt6lnNnlb/view,5b3176e81b481f0c727c7de6f192b939d541d183ea32ecc550b4996e97b5c57f,best-on-VAL weights
+baseline,bl_b1_p100_s0,https://drive.google.com/file/d/1KMH_rgn2EjYB33jRtPjJHUiAuXfqhRtB/view,45c01539936eb708a0722bc9e6cff4720e9f5ad4d23cc9db280ef16e5fb87dc1,best-on-VAL weights
+baseline,bl_b1_p10_s0,https://drive.google.com/file/d/19Yfhw8dE-Do70Yf46OIxDUH0Z6xZc0Z1/view,a34added9f4b476b5f15de23566ef7d6b195999e7df7fd818e107dd6ab3f8972,best-on-VAL weights
+baseline,bl_b1_p10_s1,https://drive.google.com/file/d/10lDaU2oQNWSDwbICa8i0qHyejO7IoQdH/view,cb3b56dcca112584f93379e3881a2a66009828774a25617e2514a0a45cda7326,best-on-VAL weights
+baseline,bl_b1_p10_s2,https://drive.google.com/file/d/1XwBPb6_fueWxQaV8rYp0k2qQ-Xj5CkgY/view,b8803891e7691f38f333ea218a4f6ce379836bf6d39d7a657a666adcf2167622,best-on-VAL weights

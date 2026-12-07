@@ -73,3 +73,20 @@ encoder learning rate should protect the pretrained features from being overwrit
   (Diab) numbers.
   - For #4, compare best steps: the fine-tuned encoder reached its best at step 2,900
     at 100 % and at steps 400–800 at 10 %.
+
+
+### Supervised baseline (random init) vs. fine-tuned encoder — 2026-12-07 — Mostafa
+**Prediction:**
+1. At 100 % labels the baseline will come within a few points of the fine-tuned encoder
+   (VAL macro-F1 0.652), because 11,700 labels are enough to learn features from scratch.
+2. At 10 % labels the baseline will fall clearly below the fine-tuned encoder
+   (0.450 ± 0.009 VAL), by more than the larger seed SD, and will lose more going from
+   100 % to 10 % than the fine-tuned encoder did (about 20 points).
+3. The baseline will need more steps to reach its best VAL score than the fine-tuned
+   encoder, and will benefit from dropout at least as much.
+
+**Reasoning:** Starting from random weights, the network must learn colour, edge and shape
+features from the labels alone. With many labels that is possible; with 117 per class it
+overfits quickly, so the head start from the autoencoder should matter most there.
+
+**Result (fill in after):** ...

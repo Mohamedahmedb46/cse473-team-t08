@@ -1,0 +1,41 @@
+# Supervised baseline (Milestone 1, classifier #4): the SAME network as the fine-tuned
+# encoder (encoder + MLP head, src/models/classifier.py) but starting from RANDOM weights,
+# trained with cross-entropy. Any gap to the fine-tuned encoder is therefore caused only by
+# the autoencoder pretraining.
+# Tuning: at most 8 trials at 100 % labels, chosen on VAL macro-F1, all reported.
+# The chosen trial is then reused UNCHANGED at 10 % labels with seeds 0, 1, 2.
+#
+# Run with the same script as the fine-tuned encoder, WITHOUT --ae-ckpt:
+#   python -m src.training.finetune --config configs/baseline/baseline.yaml --trial b1 ...
+
+study: baseline
+run_prefix: bl        # run ids: bl_<trial>_p<label percent>_s<seed>, e.g. bl_b2_p10_s1
+pretrained: false     # random init: the script refuses --ae-ckpt for this config
+
+base:
+  # Head architecture is kept identical to the fine-tuned encoder (MLP, 128 hidden units),
+  # so "same encoder + head" holds for every trial.
+  head: mlp
+  hidden: 128
+  dropout: 0.0
+  lr: 0.001
+  encoder_lr_mult: 1.0 # no pretrained weights to protect, so the encoder learns at full lr
+  weight_decay: 0.0
+  # SHARED with every other classifier -- do not change:
+  batch_size: 64
+  max_steps: 3000
+  eval_every: 100
+  patience: 5
+  augment: true
+  seed: 0
+
+# Up to 8 trials, each = base + the listed changes. Report ALL of them.
+trials:
+  - {name: b1, change: {}}                                    # same as fine-tuned t1
+  - {name: b2, change: {dropout: 0.3}}                        # same as fine-tuned t5 (its choice)
+  - {name: b3, change: {lr: 0.0003}}
+  - {name: b4, change: {lr: 0.0003, dropout: 0.3}}
+  - {name: b5, change: {lr: 0.003, dropout: 0.3}}
+  - {name: b6, change: {dropout: 0.3, weight_decay: 0.0001}}
+  - {name: b7, change: {dropout: 0.5}}
+  - {name: b8, change: {dropout: 0.3, weight_decay: 0.001}}
