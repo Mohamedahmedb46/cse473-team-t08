@@ -59,20 +59,37 @@ features alone should be weaker than features the labels are allowed to adjust. 
 encoder learning rate should protect the pretrained features from being overwritten early.
 
 
-- 
-  - A smaller encoder learning rate hurt a lot. VAL macro-F1 was 0.541 for t2 vs.
-    0.624 for t1, and 0.506 for t4 vs. 0.599 for t3.
-  - The reconstruction features must change substantially to become class features.
-    Protecting them only slowed that down.
+**Result (filled in 2026-12-07):**
+Final numbers (macro-F1; 10 % = mean ± sample SD over seeds 0, 1, 2):
+
+| | Fine-tuned (t5) | Supervised baseline (b1) |
+|---|---|---|
+| 100 % VAL / TEST | 0.652 / 0.593 | 0.634 / 0.576 |
+| 10 % VAL | 0.450 ± 0.009 | 0.435 ± 0.014 |
+| 10 % TEST | 0.430 ± 0.008 | 0.410 ± 0.020 |
+
+(Correction: an earlier version of this entry gave the 10 % TEST SD as 0.014; recomputed
+from the run records it is 0.008.)
+
+- **#1: right.** At 100 % the fine-tuned encoder beat the baseline by a small margin:
+  +1.8 points on VAL and +1.7 on TEST (one seed each).
+- **#2: wrong.**
+  - The gap at 10 % (+1.5 VAL, +1.9 TEST) is not larger than at 100 % (+1.8 / +1.7).
+  - It only just exceeds the larger seed SD on VAL (0.015 vs. 0.014) and does not on TEST
+    (0.019 vs. 0.020), so by the brief's rule the advantage is not established on TEST.
+  - Both lose about the same going from 100 % to 10 %: −20.2 vs. −19.8 points on VAL,
+    −16.3 vs. −16.6 on TEST.
+- **#3: pending.** Needs Diab's frozen linear probe numbers.
+- **#4: partly right.** At 10 % the fine-tuned encoder peaked earlier (best steps 400–800,
+  mean 600) than the baseline (700–1000, mean 867). At 100 % it did not: t5 peaked at
+  step 2,900 and b1 at 2,700.
+- **#5: wrong.**
+  - A smaller encoder learning rate hurt a lot: VAL macro-F1 was 0.541 for t2 vs. 0.624
+    for t1, and 0.506 for t4 vs. 0.599 for t3.
+  - The reconstruction features must change substantially to become class features;
+    protecting them only slowed that down.
   - The MLP head beat the linear head only with dropout: t5 scored 0.652 vs. 0.639 for
     t7, but t1 without dropout scored 0.624.
-- **Chosen setting: t5** (MLP head, 128 hidden units, dropout 0.3).
-  - 100 %: VAL macro-F1 0.652 and TEST 0.593.
-  - 10 %, 3 seeds: VAL 0.450 ± 0.009 and TEST 0.430 ± 0.014.
-- **#1–#4: pending.** They need the supervised baseline (Mostafa) and linear probe
-  (Diab) numbers.
-  - For #4, compare best steps: the fine-tuned encoder reached its best at step 2,900
-    at 100 % and at steps 400–800 at 10 %.
 
 
 ### Supervised baseline (random init) vs. fine-tuned encoder — 2026-12-07 — Mostafa
@@ -89,4 +106,28 @@ encoder learning rate should protect the pretrained features from being overwrit
 features from the labels alone. With many labels that is possible; with 117 per class it
 overfits quickly, so the head start from the autoencoder should matter most there.
 
-**Result (fill in after):** ...
+**Result (filled in 2026-12-07):**
+Chosen setting: **b1** (MLP head, 128 hidden units, no dropout, lr 0.001), the highest
+VAL macro-F1 of 8 trials. The 10 % rows are mean ± sample SD over seeds 0, 1, 2.
+
+| Macro-F1 | Baseline (b1) | Fine-tuned (t5) |
+|---|---|---|
+| 100 % VAL / TEST | 0.634 / 0.576 | 0.652 / 0.593 |
+| 10 % VAL | 0.435 ± 0.014 | 0.450 ± 0.009 |
+| 10 % TEST | 0.410 ± 0.020 | 0.430 ± 0.008 |
+
+- **#1: right.** The baseline came within 1.8 points of the fine-tuned encoder at 100 %
+  (1.7 on TEST).
+- **#2: mostly wrong.**
+  - The baseline is below the fine-tuned encoder at 10 %, but only by 1.5 points on VAL
+    (just above the larger SD, 0.014) and 1.9 on TEST (not above the larger SD, 0.020).
+  - It did not lose more going from 100 % to 10 %: −19.8 points vs. −20.2 for the
+    fine-tuned encoder on VAL (−16.6 vs. −16.3 on TEST).
+- **#3: half right.**
+  - Steps: at 10 % the baseline needed more steps to peak (700–1000 vs. 400–800); at
+    100 % it did not (b1 peaked at 2,700, t5 at 2,900).
+  - Dropout: wrong. Dropout 0.3 did not help the baseline (b2 0.627 vs. b1 0.634), while
+    it was the best change for the fine-tuned encoder (+2.8).
+- Also: lr 0.003 was unstable from a random start (b5: 0.464), and weight decay 0.001 held
+  it back (b8: 0.598). The other six trials were within 1.5 points of each other, which is
+  within single-seed noise.
