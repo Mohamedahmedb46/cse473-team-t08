@@ -9,6 +9,13 @@
         --label-subset splits/train_labelled_10pct_seed473.csv \
         --npz ... --ae-ckpt ... --ckpt-root ...
 
+The supervised baseline (classifier #4) runs through this same script with
+--config configs/baseline/baseline.yaml: that config sets `pretrained: false`, so the encoder
+starts from random weights and every other rule (steps, augmentation, early stopping) is shared.
+
+    python -m src.training.finetune --config configs/baseline/baseline.yaml --trial b1 \
+        --npz /content/images.npz --ckpt-root <Drive>/checkpoints
+
 Rules baked in: counts STEPS not epochs (max_steps); early stopping on VAL macro-F1; the
 chosen checkpoint is the best VAL one; TEST is only touched with --eval-test, which you run
 ONCE for the final chosen configuration, never to pick anything.
@@ -49,8 +56,8 @@ def resolve_trial_config(cfg: dict, trial: str) -> dict:
     return out
 
 
-def run_id_for(trial: str, label_percent: int, seed: int) -> str:
-    return f"ft_{trial}_p{label_percent}_s{seed}"
+def run_id_for(trial: str, label_percent: int, seed: int, prefix: str = "ft") -> str:
+    return f"{prefix}_{trial}_p{label_percent}_s{seed}"
 
 
 def to_batch(images_uint8: np.ndarray, device: torch.device) -> torch.Tensor:
@@ -90,7 +97,7 @@ def _batch_indices(n: int, batch_size: int, seed: int, step: int) -> np.ndarray:
 def train(cfg: dict, run_id: str, train_x, train_y, val_x, val_y, ckpt_dir: Path,
           runs_dir: Path = Path("results/runs"), ae_ckpt: Path | None = None,
           device: torch.device | None = None, test_xy=None, latent_dim: int = 256,
-          label_percent: int = 100) -> dict:
+          label_percent: int = 100, study: str = STUDY) -> dict:
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(cfg["seed"])
     model = EncoderClassifier(latent_dim, cfg["head"], cfg["hidden"], cfg["dropout"]).to(device)
@@ -102,7 +109,7 @@ def train(cfg: dict, run_id: str, train_x, train_y, val_x, val_y, ckpt_dir: Path
          {"params": model.head.parameters(), "lr": cfg["lr"]}],
         weight_decay=cfg["weight_decay"])
 
-    record = RunRecord.open(run_id, study=STUDY, seed=cfg["seed"], runs_dir=runs_dir,
+    record = RunRecord.open(run_id, study=study, seed=cfg["seed"], runs_dir=runs_dir,
                             config={**cfg, "label_percent": label_percent,
                                     "n_train_labels": int(len(train_x)),
                                     "pretrained_encoder": ae_ckpt is not None})
@@ -171,7 +178,9 @@ def main() -> None:
     p.add_argument("--config", type=Path, default=Path("configs/finetune/finetune.yaml"))
     p.add_argument("--trial", required=True)
     p.add_argument("--npz", type=Path, required=True)
-    p.add_argument("--ae-ckpt", type=Path, required=True, help="Marwan's best_autoencoder.pth")
+    p.add_argument("--ae-ckpt", type=Path, default=None,
+                   help="Marwan's best_autoencoder.pth (required when the config has "
+                        "pretrained: true; must be omitted for the random-init baseline)")
     p.add_argument("--ckpt-root", type=Path, default=Path("checkpoints"))
     p.add_argument("--label-subset", type=Path, default=None,
                    help="splits/train_labelled_10pct_seed473.csv for the 10 %% runs; "
@@ -183,7 +192,15 @@ def main() -> None:
     args = p.parse_args()
 
     with open(args.config) as f:
-        cfg = resolve_trial_config(yaml.safe_load(f), args.trial)
+        raw = yaml.safe_load(f)
+    cfg = resolve_trial_config(raw, args.trial)
+    study = raw.get("study", STUDY)
+    prefix = raw.get("run_prefix", "ft")
+    pretrained = raw.get("pretrained", True)
+    if pretrained and args.ae_ckpt is None:
+        p.error(f"{args.config} has pretrained: true, so --ae-ckpt is required")
+    if not pretrained and args.ae_ckpt is not None:
+        p.error(f"{args.config} has pretrained: false (random init); do not pass --ae-ckpt")
     if args.seed is not None:
         cfg["seed"] = args.seed
 
@@ -198,10 +215,11 @@ def main() -> None:
     val_x, val_y = subset.get("val")
     test_xy = subset.get("test") if args.eval_test else None
 
-    run_id = run_id_for(args.trial, percent, cfg["seed"])
+    run_id = run_id_for(args.trial, percent, cfg["seed"], prefix)
     print(f"run_id={run_id} n_train_labels={len(train_x)} config={cfg}")
     data = train(cfg, run_id, train_x, train_y, val_x, val_y, args.ckpt_root / run_id,
-                 args.runs_dir, args.ae_ckpt, test_xy=test_xy, label_percent=percent)
+                 args.runs_dir, args.ae_ckpt, test_xy=test_xy, label_percent=percent,
+                 study=study)
     m = data["metrics"]
     print(f"status={data['status']} val_acc={m['val_acc']:.4f} "
           f"val_macro_f1={m['val_macro_f1']:.4f} "
