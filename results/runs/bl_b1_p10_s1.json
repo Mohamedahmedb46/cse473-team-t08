@@ -1,0 +1,149 @@
+{
+  "commit": "865d7112cb42ac66c8e540678a14f55b0f0d76f4-dirty",
+  "config": {
+    "augment": true,
+    "batch_size": 64,
+    "dropout": 0.0,
+    "encoder_lr_mult": 1.0,
+    "eval_every": 100,
+    "head": "mlp",
+    "hidden": 128,
+    "label_percent": 10,
+    "lr": 0.001,
+    "max_steps": 3000,
+    "n_train_labels": 1170,
+    "patience": 5,
+    "pretrained_encoder": false,
+    "seed": 1,
+    "weight_decay": 0.0
+  },
+  "created": "2026-12-07T12:13:59+00:00",
+  "gpu": "Tesla T4",
+  "member": "Mostafa Samy",
+  "metrics": {
+    "best_step": 900,
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 1.914167881011963,
+        "val_acc": 0.24076923076923076,
+        "val_loss": 2.0725139705951396,
+        "val_macro_f1": 0.2199368473188748
+      },
+      {
+        "step": 200,
+        "train_loss": 1.8072502613067627,
+        "val_acc": 0.3223076923076923,
+        "val_loss": 1.878644773043119,
+        "val_macro_f1": 0.30026408250363845
+      },
+      {
+        "step": 300,
+        "train_loss": 1.2904648780822754,
+        "val_acc": 0.3730769230769231,
+        "val_loss": 1.8707159629234902,
+        "val_macro_f1": 0.3598369785127942
+      },
+      {
+        "step": 400,
+        "train_loss": 1.3886851072311401,
+        "val_acc": 0.3930769230769231,
+        "val_loss": 1.9258712240365836,
+        "val_macro_f1": 0.3845707814744521
+      },
+      {
+        "step": 500,
+        "train_loss": 0.85650235414505,
+        "val_acc": 0.4084615384615385,
+        "val_loss": 2.0325982431265026,
+        "val_macro_f1": 0.4068161080625236
+      },
+      {
+        "step": 600,
+        "train_loss": 0.7280864119529724,
+        "val_acc": 0.42153846153846153,
+        "val_loss": 2.3414057159423827,
+        "val_macro_f1": 0.4195993643160856
+      },
+      {
+        "step": 700,
+        "train_loss": 0.5211344361305237,
+        "val_acc": 0.4076923076923077,
+        "val_loss": 2.9333001532921426,
+        "val_macro_f1": 0.40974328887688055
+      },
+      {
+        "step": 800,
+        "train_loss": 0.3031555116176605,
+        "val_acc": 0.42,
+        "val_loss": 3.2761265916090747,
+        "val_macro_f1": 0.4176241108573707
+      },
+      {
+        "step": 900,
+        "train_loss": 0.18858405947685242,
+        "val_acc": 0.42923076923076925,
+        "val_loss": 3.1978550954965446,
+        "val_macro_f1": 0.42788695855450953
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.223634272813797,
+        "val_acc": 0.41846153846153844,
+        "val_loss": 3.7752156653771034,
+        "val_macro_f1": 0.4141270474347952
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.3061927556991577,
+        "val_acc": 0.4269230769230769,
+        "val_loss": 3.8363062462439905,
+        "val_macro_f1": 0.42099766724142124
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.10239116847515106,
+        "val_acc": 0.42153846153846153,
+        "val_loss": 4.011287454458383,
+        "val_macro_f1": 0.4205222192431203
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.05243181064724922,
+        "val_acc": 0.4176923076923077,
+        "val_loss": 4.49638912494366,
+        "val_macro_f1": 0.416881298225379
+      },
+      {
+        "step": 1400,
+        "train_loss": 0.15846529603004456,
+        "val_acc": 0.41923076923076924,
+        "val_loss": 4.930481661283053,
+        "val_macro_f1": 0.4176348971796836
+      }
+    ],
+    "n_params": 1773162,
+    "steps_run": 1400,
+    "stopped_early": true,
+    "val_acc": 0.42923076923076925,
+    "val_loss": 3.1978550954965446,
+    "val_macro_f1": 0.42788695855450953
+  },
+  "notes": "",
+  "peak_gpu_memory_mb": 123.3232421875,
+  "run_id": "bl_b1_p10_s1",
+  "schema_version": 1,
+  "seed": 1,
+  "sessions": [
+    {
+      "commit": "865d7112cb42ac66c8e540678a14f55b0f0d76f4-dirty",
+      "gpu": "Tesla T4",
+      "seconds": 16.705,
+      "started": "2026-12-07T12:13:59+00:00"
+    }
+  ],
+  "status": "completed",
+  "study": "baseline",
+  "training_time_s": 16.705,
+  "updated": "2026-12-07T12:14:16+00:00"
+}

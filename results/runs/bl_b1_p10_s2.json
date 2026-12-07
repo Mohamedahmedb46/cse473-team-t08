@@ -1,0 +1,156 @@
+{
+  "commit": "865d7112cb42ac66c8e540678a14f55b0f0d76f4-dirty",
+  "config": {
+    "augment": true,
+    "batch_size": 64,
+    "dropout": 0.0,
+    "encoder_lr_mult": 1.0,
+    "eval_every": 100,
+    "head": "mlp",
+    "hidden": 128,
+    "label_percent": 10,
+    "lr": 0.001,
+    "max_steps": 3000,
+    "n_train_labels": 1170,
+    "patience": 5,
+    "pretrained_encoder": false,
+    "seed": 2,
+    "weight_decay": 0.0
+  },
+  "created": "2026-12-07T12:14:24+00:00",
+  "gpu": "Tesla T4",
+  "member": "Mostafa Samy",
+  "metrics": {
+    "best_step": 1000,
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 2.017418384552002,
+        "val_acc": 0.2053846153846154,
+        "val_loss": 2.1570403348482574,
+        "val_macro_f1": 0.1430650989237603
+      },
+      {
+        "step": 200,
+        "train_loss": 1.8842403888702393,
+        "val_acc": 0.3223076923076923,
+        "val_loss": 1.9819342803955078,
+        "val_macro_f1": 0.2648098403533662
+      },
+      {
+        "step": 300,
+        "train_loss": 1.6034834384918213,
+        "val_acc": 0.35307692307692307,
+        "val_loss": 1.8751764356173002,
+        "val_macro_f1": 0.34197089870236813
+      },
+      {
+        "step": 400,
+        "train_loss": 1.351104974746704,
+        "val_acc": 0.4,
+        "val_loss": 1.8258980912428635,
+        "val_macro_f1": 0.3833899507990101
+      },
+      {
+        "step": 500,
+        "train_loss": 1.2026145458221436,
+        "val_acc": 0.39692307692307693,
+        "val_loss": 2.1451658747746394,
+        "val_macro_f1": 0.3906966937082573
+      },
+      {
+        "step": 600,
+        "train_loss": 0.9241730570793152,
+        "val_acc": 0.38769230769230767,
+        "val_loss": 2.1712194560124325,
+        "val_macro_f1": 0.3827475383785474
+      },
+      {
+        "step": 700,
+        "train_loss": 0.5476642847061157,
+        "val_acc": 0.41923076923076924,
+        "val_loss": 2.4955704263540412,
+        "val_macro_f1": 0.4116041244984216
+      },
+      {
+        "step": 800,
+        "train_loss": 0.4233419895172119,
+        "val_acc": 0.4053846153846154,
+        "val_loss": 2.551765430157001,
+        "val_macro_f1": 0.39915777182091644
+      },
+      {
+        "step": 900,
+        "train_loss": 0.32813042402267456,
+        "val_acc": 0.4076923076923077,
+        "val_loss": 3.0264884802011345,
+        "val_macro_f1": 0.4050998476035382
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.2343503087759018,
+        "val_acc": 0.4307692307692308,
+        "val_loss": 3.553529173044058,
+        "val_macro_f1": 0.42653670397877896
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.15679104626178741,
+        "val_acc": 0.40923076923076923,
+        "val_loss": 3.602131547194261,
+        "val_macro_f1": 0.41049739208154834
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.23127323389053345,
+        "val_acc": 0.39615384615384613,
+        "val_loss": 4.472176290658804,
+        "val_macro_f1": 0.3936186919588566
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.20244990289211273,
+        "val_acc": 0.40307692307692305,
+        "val_loss": 4.692665111835186,
+        "val_macro_f1": 0.39964540596511094
+      },
+      {
+        "step": 1400,
+        "train_loss": 0.19420166313648224,
+        "val_acc": 0.4023076923076923,
+        "val_loss": 4.399503690279447,
+        "val_macro_f1": 0.39969445054109265
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.16135995090007782,
+        "val_acc": 0.41923076923076924,
+        "val_loss": 4.226656036376953,
+        "val_macro_f1": 0.4146660732934991
+      }
+    ],
+    "n_params": 1773162,
+    "steps_run": 1500,
+    "stopped_early": true,
+    "val_acc": 0.4307692307692308,
+    "val_loss": 3.553529173044058,
+    "val_macro_f1": 0.42653670397877896
+  },
+  "notes": "",
+  "peak_gpu_memory_mb": 123.3232421875,
+  "run_id": "bl_b1_p10_s2",
+  "schema_version": 1,
+  "seed": 2,
+  "sessions": [
+    {
+      "commit": "865d7112cb42ac66c8e540678a14f55b0f0d76f4-dirty",
+      "gpu": "Tesla T4",
+      "seconds": 17.656,
+      "started": "2026-12-07T12:14:24+00:00"
+    }
+  ],
+  "status": "completed",
+  "study": "baseline",
+  "training_time_s": 17.656,
+  "updated": "2026-12-07T12:14:42+00:00"
+}
