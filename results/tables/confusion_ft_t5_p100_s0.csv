@@ -1,0 +1,11 @@
+true \ predicted,brambling,Komodo dragon,collie,Border collie,cockroach,beaker,buckle,mixing bowl,quilt,corn
+brambling,34,5,3,1,2,0,3,0,0,2
+Komodo dragon,2,34,2,1,0,4,1,1,2,3
+collie,0,1,39,9,0,0,0,0,0,1
+Border collie,1,1,7,36,0,2,1,1,0,1
+cockroach,2,3,5,2,24,2,2,3,2,5
+beaker,3,1,8,1,1,17,4,4,5,6
+buckle,1,0,1,6,3,5,21,8,3,2
+mixing bowl,1,0,0,0,2,5,0,31,3,8
+quilt,3,3,2,1,2,5,5,2,21,6
+corn,0,0,3,0,1,1,0,0,1,44
