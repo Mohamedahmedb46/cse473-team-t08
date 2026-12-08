@@ -110,8 +110,10 @@ def plot_pair_examples(images, y, pred, a, b, names, path, per_row=6):
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--run-id", required=True, help="e.g. ft_t5_p100_s0 (must be in results/checkpoints.csv)")
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--run-id", required=True,
+                   help="e.g. ft_t5_p100_s0 (must be in results/checkpoints.csv)")
     p.add_argument("--ckpt", type=Path, required=True, help="path to that run's best.pt")
     p.add_argument("--npz", type=Path, required=True)
     args = p.parse_args()
@@ -145,7 +147,7 @@ def main() -> None:
     tab_dir.mkdir(parents=True, exist_ok=True)
     with open(tab_dir / f"confusion_{args.run_id}.csv", "w") as f:
         f.write("true \\ predicted," + ",".join(names) + "\n")
-        for name, row in zip(names, cm):
+        for name, row in zip(names, cm, strict=True):
             f.write(name + "," + ",".join(str(int(v)) for v in row) + "\n")
     plot_matrix(cm, names, fig_dir / f"confusion_{args.run_id}.png",
                 f"TEST confusion matrix, {args.run_id} (acc {acc:.3f}, macro-F1 {f1:.3f})")
@@ -157,11 +159,13 @@ def main() -> None:
     pairs = most_confused_pairs(cm)
     print("\nmost confused pairs (both directions):")
     for a, b, ab, ba in pairs:
-        print(f"  {names[a]} <-> {names[b]}: {ab + ba}  ({names[a]}→{names[b]} {ab}, {names[b]}→{names[a]} {ba})")
+        print(f"  {names[a]} <-> {names[b]}: {ab + ba}  "
+              f"({names[a]}→{names[b]} {ab}, {names[b]}→{names[a]} {ba})")
     a, b = pairs[0][0], pairs[0][1]
     plot_pair_examples(x, y, pred, a, b, names, fig_dir / f"confused_pair_{args.run_id}.png")
     print(f"\nwrote results/figures/confusion_{args.run_id}.png, "
-          f"results/figures/confused_pair_{args.run_id}.png, results/tables/confusion_{args.run_id}.csv")
+          f"results/figures/confused_pair_{args.run_id}.png, "
+          f"results/tables/confusion_{args.run_id}.csv")
 
 
 if __name__ == "__main__":
