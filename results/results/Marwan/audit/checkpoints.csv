@@ -1,0 +1,6 @@
+member,run,filename,relative_path,sha256,size_bytes,cloud_folder
+Marwan,baseline_64,baseline_64.pth,checkpoints/Marwan/baseline_64.pth,a4be4de68d11279839a14088d6ca1dccf5f645e0031e40be89cfa1972c667c0f,7641807,https://drive.google.com/drive/folders/1PoMPA4vuNt0oXGO_QAn6OJ1-LqQQnpsO
+Marwan,best_autoencoder,best_autoencoder.pth,checkpoints/Marwan/best_autoencoder.pth,a6cf18ac0b8d5a2a879c338b4519d70563908c721df499fbdcc81804a18128f0,13933979,https://drive.google.com/drive/folders/1PoMPA4vuNt0oXGO_QAn6OJ1-LqQQnpsO
+Marwan,denoising_64,denoising_64.pth,checkpoints/Marwan/denoising_64.pth,198274f47e907afce7723732862ed3b9ed1fb93fb44424e88623d9baf56ed66f,7641833,https://drive.google.com/drive/folders/1PoMPA4vuNt0oXGO_QAn6OJ1-LqQQnpsO
+Marwan,large_256,large_256.pth,checkpoints/Marwan/large_256.pth,a6cf18ac0b8d5a2a879c338b4519d70563908c721df499fbdcc81804a18128f0,13933979,https://drive.google.com/drive/folders/1PoMPA4vuNt0oXGO_QAn6OJ1-LqQQnpsO
+Marwan,small_16,small_16.pth,checkpoints/Marwan/small_16.pth,9dcd2aef61b2537267d9120a57dbcc6bbe2bece33f479b2c96b602cf4162cd7f,6068673,https://drive.google.com/drive/folders/1PoMPA4vuNt0oXGO_QAn6OJ1-LqQQnpsO

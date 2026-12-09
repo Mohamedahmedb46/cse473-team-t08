@@ -1,0 +1,1 @@
+I expect the pretrained reference to achieve strong TEST performance because it starts with ImageNet-trained features, at greater computational cost. VAL may be optimistic due to ImageNet training overlap.

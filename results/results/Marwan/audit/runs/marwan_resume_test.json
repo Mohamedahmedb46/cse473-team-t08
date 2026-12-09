@@ -1,0 +1,45 @@
+{
+  "member": "Marwan",
+  "commit_hash": null,
+  "configuration": {
+    "run": "baseline_64",
+    "latent_dim": 64,
+    "noise_std": 0.0,
+    "epochs": 2,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "smoke": true,
+    "optimizer": "Adam",
+    "loss": "MSE",
+    "scheduler": null,
+    "epoch_seed_rule": "seed + epoch"
+  },
+  "hardware": "Tesla T4",
+  "status": "completed",
+  "training_time_seconds": 1.1672237839993613,
+  "peak_gpu_allocated_MiB": 101.4111328125,
+  "final_metrics": {
+    "best_val_mse": 0.07779078185558319,
+    "best_epoch": 2,
+    "final_val_mse": 0.07779078185558319,
+    "final_train_mse": 0.07090292498469353,
+    "parameters": 1908483,
+    "epoch": 2,
+    "step": 4,
+    "train_images": 128,
+    "val_images": 64
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mse": 0.07108649611473083,
+      "val_mse": 0.077974334359169
+    },
+    {
+      "epoch": 2,
+      "train_mse": 0.07090292498469353,
+      "val_mse": 0.07779078185558319
+    }
+  ]
+}

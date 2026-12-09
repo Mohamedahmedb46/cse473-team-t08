@@ -1,0 +1,97 @@
+{
+    "schema_version": 1,
+    "run_id": "az_L4_p10_s0",
+    "study": "frozen_linear",
+    "status": "completed",
+    "member": "Ahmed_Ziad",
+    "commit": "unknown",
+    "config": {
+        "classifier": "linear",
+        "seed": 0,
+        "learning_rate": 0.003,
+        "hidden_dim": 128,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "max_steps": 3000,
+        "eval_every": 100,
+        "patience": 5,
+        "augment": true,
+        "train_samples": 1170,
+        "training_rows_sha256": "da98cc7f9a3885e2bc90782fa366b79dcf09af51292d609a7c810da470bfb5c3",
+        "encoder_checkpoint_sha256": "a6cf18ac0b8d5a2a879c338b4519d70563908c721df499fbdcc81804a18128f0",
+        "head": "linear",
+        "hidden": 128,
+        "lr": 0.003,
+        "label_percent": 10,
+        "n_train_labels": 1170,
+        "pretrained_encoder": true,
+        "encoder_frozen": true
+    },
+    "seed": 0,
+    "gpu": "CPU",
+    "training_time_s": 109.82595262400082,
+    "peak_gpu_memory_mb": 0.0,
+    "metrics": {
+        "val_acc": 0.35923076923076924,
+        "val_macro_f1": 0.35575626381054937,
+        "val_loss": 1.9497167528592623,
+        "best_step": 200,
+        "steps_run": 700,
+        "n_params": 2570,
+        "history": [
+            {
+                "step": 100,
+                "train_loss": 1.9354082345962524,
+                "val_loss": 1.9659080417339616,
+                "val_acc": 0.3407692307692307,
+                "val_macro_f1": 0.3356109799361039
+            },
+            {
+                "step": 200,
+                "train_loss": 1.8217098712921145,
+                "val_loss": 1.9497167528592625,
+                "val_acc": 0.3592307692307692,
+                "val_macro_f1": 0.3557562638105493
+            },
+            {
+                "step": 300,
+                "train_loss": 1.846481442451477,
+                "val_loss": 1.970105141859788,
+                "val_acc": 0.353076923076923,
+                "val_macro_f1": 0.3481351077123184
+            },
+            {
+                "step": 400,
+                "train_loss": 1.5278785228729248,
+                "val_loss": 1.947118075444148,
+                "val_acc": 0.3492307692307692,
+                "val_macro_f1": 0.3466984990546387
+            },
+            {
+                "step": 500,
+                "train_loss": 1.4631388187408447,
+                "val_loss": 1.9612493045513448,
+                "val_acc": 0.3423076923076923,
+                "val_macro_f1": 0.3390354717904485
+            },
+            {
+                "step": 600,
+                "train_loss": 1.7224149703979492,
+                "val_loss": 1.9646028459989109,
+                "val_acc": 0.3553846153846154,
+                "val_macro_f1": 0.3526454199590485
+            },
+            {
+                "step": 700,
+                "train_loss": 1.6972041130065918,
+                "val_loss": 1.9580979567307693,
+                "val_acc": 0.3561538461538461,
+                "val_macro_f1": 0.3510829451442187
+            }
+        ],
+        "test_acc": 0.358,
+        "test_macro_f1": 0.3494595931825259
+    },
+    "notes": "Frozen pretrained encoder; n_params counts the trainable head only. Run exported from the Colab notebook."
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "resnet18_reference_s42_lr1e-4",
+  "member": "Ahmed_Ziad",
+  "commit_hash": null,
+  "config": {
+    "model": "resnet18",
+    "weights": "IMAGENET1K_V1",
+    "input_size": 224,
+    "batch_size": 64,
+    "max_steps": 3000,
+    "eval_every": 100,
+    "patience": 5,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "seed": 42,
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "flip_p": 0.5,
+    "shift_px": 4,
+    "labels_pct": 100,
+    "scheduler": null,
+    "selection": "val_macro_f1",
+    "min_delta": 0.0
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "parameters": 11181642,
+  "status": "completed",
+  "steps": 1200,
+  "best_step": 700,
+  "training_time_s": 296.6436439439998,
+  "peak_gpu_mib": 1833.4736328125,
+  "val": {
+    "loss": 0.2512144579337193,
+    "accuracy": 0.916923076923077,
+    "macro_f1": 0.9170727752020567
+  }
+}

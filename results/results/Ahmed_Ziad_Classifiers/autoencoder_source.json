@@ -1,0 +1,6 @@
+{
+    "model": "large_256",
+    "latent_dimension": 256,
+    "checkpoint": "/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Marwan/official_results/best_autoencoder.pth",
+    "sha256": "a6cf18ac0b8d5a2a879c338b4519d70563908c721df499fbdcc81804a18128f0"
+}

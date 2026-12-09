@@ -1,0 +1,54 @@
+{
+    "member": "Marwan",
+    "run_id": "marwan_smoke_large_256",
+    "commit_hash": null,
+    "status": "completed",
+    "study": "smoke",
+    "configuration": {
+        "architecture": "CAE",
+        "latent_dim": 256,
+        "noise_std": 0.0,
+        "epochs": 1,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "optimizer": "Adam",
+        "loss": "MSE",
+        "scheduler": null
+    },
+    "hardware": "Tesla T4",
+    "training_time_seconds": 0.147,
+    "peak_gpu_allocated_MiB": 114.92,
+    "dataset": {
+        "train_images": 128,
+        "val_images": 64,
+        "test_used": false
+    },
+    "final_metrics": {
+        "best_epoch": 1,
+        "best_val_mse": 0.0794333815574646,
+        "final_val_mse": 0.0794333815574646,
+        "final_train_mse": 0.0722966790199279,
+        "parameters": 3481539
+    },
+    "table_row": {
+        "run": "large_256",
+        "latent_dim": 256,
+        "noise_std": 0.0,
+        "epochs": 1,
+        "best_epoch": 1,
+        "best_val_mse": 0.0794333815574646,
+        "final_val_mse": 0.0794333815574646,
+        "parameters": 3481539,
+        "training_time_seconds": 0.147,
+        "peak_gpu_allocated_MiB": 114.92,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "hardware": "Tesla T4",
+        "train_images": 128,
+        "val_images": 64
+    },
+    "record_origin": "Reconstructed from saved experiment CSV files",
+    "record_created_utc": ""
+}

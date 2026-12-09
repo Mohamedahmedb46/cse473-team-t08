@@ -1,0 +1,132 @@
+{
+    "schema_version": 1,
+    "run_id": "az_L4_p10_s1",
+    "study": "frozen_linear",
+    "status": "completed",
+    "member": "Ahmed_Ziad",
+    "commit": "unknown",
+    "config": {
+        "classifier": "linear",
+        "seed": 1,
+        "learning_rate": 0.003,
+        "hidden_dim": 128,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "max_steps": 3000,
+        "eval_every": 100,
+        "patience": 5,
+        "augment": true,
+        "train_samples": 1170,
+        "training_rows_sha256": "da98cc7f9a3885e2bc90782fa366b79dcf09af51292d609a7c810da470bfb5c3",
+        "encoder_checkpoint_sha256": "a6cf18ac0b8d5a2a879c338b4519d70563908c721df499fbdcc81804a18128f0",
+        "head": "linear",
+        "hidden": 128,
+        "lr": 0.003,
+        "label_percent": 10,
+        "n_train_labels": 1170,
+        "pretrained_encoder": true,
+        "encoder_frozen": true
+    },
+    "seed": 1,
+    "gpu": "CPU",
+    "training_time_s": 117.62154792700039,
+    "peak_gpu_memory_mb": 0.0,
+    "metrics": {
+        "val_acc": 0.36230769230769233,
+        "val_macro_f1": 0.35893700170340825,
+        "val_loss": 1.9507785239586464,
+        "best_step": 700,
+        "steps_run": 1200,
+        "n_params": 2570,
+        "history": [
+            {
+                "step": 100,
+                "train_loss": 1.7092516422271729,
+                "val_loss": 1.970273895263672,
+                "val_acc": 0.3207692307692307,
+                "val_macro_f1": 0.3142179531143269
+            },
+            {
+                "step": 200,
+                "train_loss": 1.7267359495162964,
+                "val_loss": 1.958422417273888,
+                "val_acc": 0.3453846153846154,
+                "val_macro_f1": 0.3396755988480816
+            },
+            {
+                "step": 300,
+                "train_loss": 1.4839519262313845,
+                "val_loss": 1.954455942007212,
+                "val_acc": 0.3407692307692307,
+                "val_macro_f1": 0.3400258395504995
+            },
+            {
+                "step": 400,
+                "train_loss": 1.7398149967193604,
+                "val_loss": 1.9351980678851788,
+                "val_acc": 0.3584615384615384,
+                "val_macro_f1": 0.3539263333472066
+            },
+            {
+                "step": 500,
+                "train_loss": 1.5272703170776367,
+                "val_loss": 1.965074072617751,
+                "val_acc": 0.36,
+                "val_macro_f1": 0.3568392834961017
+            },
+            {
+                "step": 600,
+                "train_loss": 1.8404874801635744,
+                "val_loss": 1.957301477285532,
+                "val_acc": 0.3553846153846154,
+                "val_macro_f1": 0.3531384490047616
+            },
+            {
+                "step": 700,
+                "train_loss": 1.5599839687347412,
+                "val_loss": 1.9507785239586464,
+                "val_acc": 0.3623076923076923,
+                "val_macro_f1": 0.3589370017034082
+            },
+            {
+                "step": 800,
+                "train_loss": 1.6364414691925049,
+                "val_loss": 1.968268200800969,
+                "val_acc": 0.3438461538461538,
+                "val_macro_f1": 0.3420008828795396
+            },
+            {
+                "step": 900,
+                "train_loss": 1.7481656074523926,
+                "val_loss": 1.966097142146184,
+                "val_acc": 0.3407692307692307,
+                "val_macro_f1": 0.3385209474183892
+            },
+            {
+                "step": 1000,
+                "train_loss": 1.702288269996643,
+                "val_loss": 1.9751242036085863,
+                "val_acc": 0.3415384615384615,
+                "val_macro_f1": 0.3380078905879713
+            },
+            {
+                "step": 1100,
+                "train_loss": 1.4981597661972046,
+                "val_loss": 1.981456325237568,
+                "val_acc": 0.3546153846153846,
+                "val_macro_f1": 0.3525832225869397
+            },
+            {
+                "step": 1200,
+                "train_loss": 1.6421273946762085,
+                "val_loss": 1.9633949690598709,
+                "val_acc": 0.3507692307692308,
+                "val_macro_f1": 0.3478185445796271
+            }
+        ],
+        "test_acc": 0.374,
+        "test_macro_f1": 0.363518593122896
+    },
+    "notes": "Frozen pretrained encoder; n_params counts the trainable head only. Run exported from the Colab notebook."
+}

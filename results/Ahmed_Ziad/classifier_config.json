@@ -1,0 +1,21 @@
+{
+    "batch_size": 64,
+    "max_steps": 3000,
+    "eval_every": 100,
+    "patience": 5,
+    "augment": true,
+    "default_learning_rate": 0.001,
+    "default_hidden_dim": 128,
+    "default_weight_decay": 0.0,
+    "default_dropout": 0.0,
+    "latent_dim": 256,
+    "num_classes": 10,
+    "selection_metric": "val_macro_f1",
+    "full_data_seed": 0,
+    "subset_seed": 473,
+    "limited_data_seeds": [
+        0,
+        1,
+        2
+    ]
+}

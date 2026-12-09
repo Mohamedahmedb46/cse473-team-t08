@@ -1,0 +1,4 @@
+Method,MSE
+Noisy input,0.009085552050517155
+Baseline autoencoder,0.014874299642367242
+Denoising autoencoder,0.01468184321354597

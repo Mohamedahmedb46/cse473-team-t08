@@ -1,0 +1,9 @@
+run_name,best_class,best_class_accuracy,worst_class,worst_class_accuracy,most_confused_actual,most_confused_prediction,number_of_confused_images
+az_L4_p100_s0,Corn,0.64,Beaker,0.1,Mixing bowl,Quilt,13
+az_M4_p100_s0,Border collie,0.72,Beaker,0.12,Beaker,Quilt,12
+az_L4_p10_s0,Corn,0.66,Mixing bowl,0.14,Mixing bowl,Quilt,15
+az_L4_p10_s1,Corn,0.66,Mixing bowl,0.08,Brambling,Komodo dragon,11
+az_L4_p10_s2,Border collie,0.62,Mixing bowl,0.14,Mixing bowl,Quilt,12
+az_M4_p10_s0,Border collie,0.66,Beaker,0.18,Beaker,Mixing bowl,10
+az_M4_p10_s1,Corn,0.64,Beaker,0.2,Komodo dragon,Brambling,11
+az_M4_p10_s2,Border collie,0.66,Beaker,0.18,Beaker,Quilt,13

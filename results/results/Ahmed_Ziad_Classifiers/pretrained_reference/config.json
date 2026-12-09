@@ -1,0 +1,20 @@
+{
+  "model": "resnet18",
+  "weights": "IMAGENET1K_V1",
+  "input_size": 224,
+  "batch_size": 64,
+  "max_steps": 3000,
+  "eval_every": 100,
+  "patience": 5,
+  "lr": 0.0001,
+  "weight_decay": 0.0,
+  "seed": 42,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "flip_p": 0.5,
+  "shift_px": 4,
+  "labels_pct": 100,
+  "scheduler": null,
+  "selection": "val_macro_f1",
+  "min_delta": 0.0
+}

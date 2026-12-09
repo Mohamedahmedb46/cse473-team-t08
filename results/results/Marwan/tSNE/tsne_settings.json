@@ -1,0 +1,30 @@
+{
+    "selected_autoencoder": "large_256",
+    "dataset": "VAL",
+    "number_of_images": 1300,
+    "latent_dimension": 256,
+    "latent_matrix_shape": [
+        1300,
+        256
+    ],
+    "tsne_matrix_shape": [
+        1300,
+        2
+    ],
+    "tsne_parameters": {
+        "n_components": 2,
+        "perplexity": 30,
+        "learning_rate": "auto",
+        "init": "pca",
+        "metric": "euclidean",
+        "random_state": 0,
+        "max_iter": 1000
+    },
+    "sklearn_version": "1.6.1",
+    "kl_divergence": 2.3679311275482178,
+    "overlap_neighbors": 10,
+    "most_overlapping_classes": [
+        "n02106030",
+        "n02106166"
+    ]
+}
