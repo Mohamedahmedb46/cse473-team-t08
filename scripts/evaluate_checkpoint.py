@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import src.training.classifiers  # noqa: E402,F401  (registers the M2 classifier evaluators)
 from src.data.dataset import load_subset  # noqa: E402
 from src.evaluation.registry import get_evaluator  # noqa: E402
 from src.utils.hashing import read_checkpoint_rows, sha256_file  # noqa: E402
