@@ -171,3 +171,40 @@ VAL accuracy 0.736, macro-F1 0.733; TEST (once) accuracy 0.716, macro-F1 0.710.
     level with r1 at step 600 but stopped at step 1,100 after five checks without improvement,
     so this reflects patience 5 on a noisy VAL curve rather than regularisation at convergence.
 - **#5: pending.** ResNet r1: 4.1 min training, 969 MB peak GPU memory, 0.317 ms per image.
+
+### Milestone 2, efficient network from scratch (MBConv blocks) — 2026-12-21 — Mostafa
+Written before any efficient-network training. The ResNet results above were already known
+(r1: VAL macro-F1 0.733, TEST 0.710, 4.1 min, 969 MB, 0.317 ms per image).
+
+**Prediction:**
+1. **Accuracy.** The efficient network (`MBConvNet`, 1,019,402 weights) will finish **below the
+   ResNet** on VAL macro-F1, by 2 to 7 points (between 0.66 and 0.71), but **above both
+   Milestone 1 classifiers** (fine-tuned encoder 0.652, baseline 0.634).
+2. **Learning rate.** The larger step, r2 (lr 0.003), will match or beat r1 (lr 0.001), and r3
+   (lr 0.0003) will be the worst of r1–r3.
+3. **Regularisation.** r4 (weight decay 0.05, dropout 0.3) will not beat the best of r1–r3.
+4. **Memory.** Peak GPU memory will be **higher** than the ResNet's 969 MB, despite 2.7× fewer
+   weights.
+5. **Speed.** Training time per 100 steps and inference time per image will **not** be lower
+   than the ResNet's, despite 5.7× fewer multiply-adds (99 M vs. 557 M per image).
+6. **TEST.** The selected trial's TEST macro-F1 will be 1–4 points below its VAL macro-F1, as
+   for the ResNet (0.733 → 0.710).
+
+**Reasoning:**
+- Both networks are convolutional, so both have the built-in assumptions that suit a small
+  dataset. But the efficient network has 2.7× fewer weights and builds each block from cheap
+  depthwise filters that see one channel at a time. With 11,700 images and about 16 epochs,
+  I expect it to have too little capacity rather than to overfit. That is also why stronger
+  regularisation (claim 3) should not help, and why a larger step that learns faster in the
+  3,000-step budget should (claim 2).
+- Weights are not what fills GPU memory during training: the layer outputs kept for the
+  backward pass are. Every MBConv block widens its input 6× before the depthwise conv, at
+  64×64 and 32×32 in the early stages. Counting the layer outputs for one batch of 64 gives
+  about 1,583 MB for the efficient network and 872 MB for the ResNet (claim 4).
+- Depthwise convolutions do very little arithmetic per byte they read from memory, so a GPU
+  runs them far below its peak speed. Fewer multiply-adds therefore do not mean less time on
+  a T4 (claim 5).
+- This disagrees with claim 5 of the team prediction above (ResNet highest in memory and
+  time). The numbers will decide.
+
+**Result (fill in after):** TBD
