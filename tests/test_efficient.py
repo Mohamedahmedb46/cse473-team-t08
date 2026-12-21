@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import numpy as np
@@ -130,7 +131,11 @@ def test_efficient_tuned_like_the_resnet():
         assert ef["base"][k] == rn["base"][k], k
     for a, b in zip(ef["trials"][:3], rn["trials"][:3], strict=True):
         assert a == b
-    assert R4_LINE in EFFICIENT.read_text()  # the exact string notebook 05 replaces
+    # r4 is either still the line notebook 05 replaces, or already has the lr cell 9 wrote in
+    text = EFFICIENT.read_text()
+    edited = re.search(r"\{name: r4, change: \{lr: [0-9.e-]+, weight_decay: 0\.05, "
+                       r"dropout: 0\.3\}\}", text)
+    assert R4_LINE in text or edited, "r4 line changed in an unexpected way"
 
 
 def test_efficient_is_registered_in_shared_trainer():
