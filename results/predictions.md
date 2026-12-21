@@ -131,3 +131,29 @@ VAL macro-F1 of 8 trials. The 10 % rows are mean ± sample SD over seeds 0, 1, 2
 - Also: lr 0.003 was unstable from a random start (b5: 0.464), and weight decay 0.001 held
   it back (b8: 0.598). The other six trials were within 1.5 points of each other, which is
   within single-seed noise.
+
+### Milestone 2, three classifiers from scratch (residual, efficient, vision transformer) — 2026-12-20 — Abobakr
+**Prediction:**
+1. **Expected winner: the residual network (ResNet).** Ranking by VAL macro-F1:
+   ResNet > efficient network > vision transformer.
+2. The ResNet will beat both Milestone 1 classifiers (supervised baseline 0.634 and fine-tuned
+   encoder 0.652 VAL macro-F1) by more than 3 points.
+3. The vision transformer will finish last, below the Milestone 1 supervised baseline.
+4. ResNet tuning: lr 0.001 (r1) or 0.003 (r2) will be best; lr 0.0003 (r3) will still be
+   improving at 3,000 steps, so it will not stop early and will end lower. Stronger
+   regularisation (r4) will change VAL macro-F1 by less than 1.5 points, because flip + shift
+   augmentation and weight decay already limit overfitting within a 3,000-step budget.
+5. The ResNet will have the highest training time and peak GPU memory of the three, because
+   its first stage works on full 64×64 maps.
+
+**Reasoning:** With only 11,700 training images and 3,000 steps (about 16 epochs), the
+network's built-in assumptions matter most. Convolutions assume that nearby pixels belong
+together and that a pattern means the same thing anywhere in the image, so they need fewer
+examples to learn good features. A vision transformer has to learn those relations from the
+data, which usually needs far more images. The efficient network is also convolutional but
+has about three times fewer weights, which leaves less capacity. The ResNet's skip
+connections and batch norm let all 18 layers train quickly from random weights, and it keeps
+the full 64×64 resolution in its first stage, so it sees fine detail (e.g. collie vs. Border
+collie, the classes most confused in Milestone 1).
+
+**Result (fill in after):** TBD
