@@ -1,0 +1,143 @@
+{
+  "commit": "df9370a5426bdc7a8e7e693c49c3542d47ef0d36-dirty",
+  "config": {
+    "augment": true,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "eval_every": 100,
+    "label_percent": 100,
+    "lr": 0.001,
+    "max_steps": 3000,
+    "model": "resnet",
+    "n_train_labels": 11700,
+    "optimizer": "adamw",
+    "patience": 5,
+    "pretrained": false,
+    "seed": 0,
+    "weight_decay": 0.05,
+    "width": 32
+  },
+  "created": "2026-12-21T12:59:09+00:00",
+  "gpu": "Tesla T4",
+  "member": "Abobakr",
+  "metrics": {
+    "best_ckpt_sha256": "d2ee3c9a6b33cd92ac8835b3af583e00fbd813df04dea4bf2f6475ce8c016762",
+    "best_step": 600,
+    "history": [
+      {
+        "step": 100,
+        "train_acc_batch": 0.390625,
+        "train_loss": 1.821916103363037,
+        "val_acc": 0.29384615384615387,
+        "val_loss": 2.1704246682387134,
+        "val_macro_f1": 0.23276873327638534
+      },
+      {
+        "step": 200,
+        "train_acc_batch": 0.4375,
+        "train_loss": 1.6674655675888062,
+        "val_acc": 0.36,
+        "val_loss": 2.0133802208533655,
+        "val_macro_f1": 0.3241445785477787
+      },
+      {
+        "step": 300,
+        "train_acc_batch": 0.546875,
+        "train_loss": 1.3911539316177368,
+        "val_acc": 0.3484615384615385,
+        "val_loss": 2.3681620759230393,
+        "val_macro_f1": 0.30661371191334363
+      },
+      {
+        "step": 400,
+        "train_acc_batch": 0.4375,
+        "train_loss": 1.5150744915008545,
+        "val_acc": 0.3515384615384615,
+        "val_loss": 2.18673581636869,
+        "val_macro_f1": 0.3009452984235314
+      },
+      {
+        "step": 500,
+        "train_acc_batch": 0.5625,
+        "train_loss": 1.2674009799957275,
+        "val_acc": 0.4930769230769231,
+        "val_loss": 1.4403840483151948,
+        "val_macro_f1": 0.4798298260863265
+      },
+      {
+        "step": 600,
+        "train_acc_batch": 0.578125,
+        "train_loss": 1.1253471374511719,
+        "val_acc": 0.6138461538461538,
+        "val_loss": 1.1465635593120869,
+        "val_macro_f1": 0.6146407192393142
+      },
+      {
+        "step": 700,
+        "train_acc_batch": 0.671875,
+        "train_loss": 0.8375767469406128,
+        "val_acc": 0.5676923076923077,
+        "val_loss": 1.2564021946833683,
+        "val_macro_f1": 0.5572198088138312
+      },
+      {
+        "step": 800,
+        "train_acc_batch": 0.71875,
+        "train_loss": 0.8076322078704834,
+        "val_acc": 0.5984615384615385,
+        "val_loss": 1.1141394629845252,
+        "val_macro_f1": 0.5920462266171185
+      },
+      {
+        "step": 900,
+        "train_acc_batch": 0.609375,
+        "train_loss": 1.1984151601791382,
+        "val_acc": 0.4976923076923077,
+        "val_loss": 1.716040680225079,
+        "val_macro_f1": 0.4761783405660136
+      },
+      {
+        "step": 1000,
+        "train_acc_batch": 0.796875,
+        "train_loss": 0.7344614267349243,
+        "val_acc": 0.6084615384615385,
+        "val_loss": 1.1260701311551609,
+        "val_macro_f1": 0.6087132158142461
+      },
+      {
+        "step": 1100,
+        "train_acc_batch": 0.796875,
+        "train_loss": 0.5723498463630676,
+        "val_acc": 0.5415384615384615,
+        "val_loss": 1.4371788054246168,
+        "val_macro_f1": 0.5466696618001168
+      }
+    ],
+    "inference_batch_size": 256,
+    "inference_images_per_s": 3198.412933724235,
+    "inference_ms_per_image": 0.31265506384618047,
+    "n_params": 2797610,
+    "steps_run": 1100,
+    "stopped_early": true,
+    "val_acc": 0.6138461538461538,
+    "val_loss": 1.1465635593120869,
+    "val_macro_f1": 0.6146407192393142
+  },
+  "notes": "",
+  "peak_gpu_memory_mb": 969.14404296875,
+  "run_id": "rn_r4_p100_s0",
+  "schema_version": 1,
+  "seed": 0,
+  "sessions": [
+    {
+      "commit": "df9370a5426bdc7a8e7e693c49c3542d47ef0d36-dirty",
+      "gpu": "Tesla T4",
+      "seconds": 124.89,
+      "started": "2026-12-21T12:59:09+00:00"
+    }
+  ],
+  "status": "completed",
+  "study": "classifiers",
+  "training_time_s": 124.89,
+  "updated": "2026-12-21T13:01:14+00:00"
+}

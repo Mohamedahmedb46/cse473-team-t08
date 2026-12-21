@@ -33,4 +33,4 @@ trials:
   - {name: r3, change: {lr: 0.0003}}                         # smaller step
   # r4: stronger regularisation. Run it LAST: before running, set its lr to the best lr of
   # r1-r3 (by VAL macro-F1) and say so in the commit message / report.
-  - {name: r4, change: {weight_decay: 0.05, dropout: 0.3}}
+  - {name: r4, change: {lr: 0.001, weight_decay: 0.05, dropout: 0.3}}
