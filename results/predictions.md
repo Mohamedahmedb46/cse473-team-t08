@@ -207,4 +207,37 @@ Written before any efficient-network training. The ResNet results above were alr
 - This disagrees with claim 5 of the team prediction above (ResNet highest in memory and
   time). The numbers will decide.
 
-**Result (fill in after):** TBD
+**Result (filled in 2026-12-21):**
+Selected efficient network: **r2** (lr 0.003, weight decay 0.01, no dropout), the highest VAL
+macro-F1 of 4 trials. All runs: 1,019,402 weights, Tesla T4.
+
+| Trial | lr / weight decay / dropout | VAL macro-F1 | best_step / steps_run | Time |
+|---|---|---|---|---|
+| r2 (selected) | 0.003 / 0.01 / 0 | 0.765 | 2,500 / 3,000 | 263 s |
+| r4 | 0.003 / 0.05 / 0.3 | 0.760 | 2,500 / 3,000 | 254 s |
+| r1 | 0.001 / 0.01 / 0 | 0.721 | 2,800 / 3,000 | 254 s |
+| r3 | 0.0003 / 0.01 / 0 | 0.683 | 2,300 / 2,800 | 246 s |
+
+r2: VAL accuracy 0.766, macro-F1 0.765; TEST (once) accuracy 0.724, macro-F1 0.724.
+Peak GPU memory 1,678 MB; 0.316 ms per image.
+
+- **#1: wrong.** The efficient network finished **above** the ResNet on VAL macro-F1, by
+  3.2 points (0.765 vs. 0.733), not 2–7 points below. It is above both Milestone 1
+  classifiers, as predicted (+11.3 points over the fine-tuned encoder's 0.652). On TEST it
+  leads the ResNet by only 1.3 points (0.724 vs. 0.710). With 500 TEST images the standard
+  error of accuracy is about 2 points, and each network ran with one seed, so the two are level
+  on TEST.
+- **#2: right.** r2 (lr 0.003) beat r1 (0.721), and r3 (0.683) was the worst of r1–r3. r1 and
+  r2 were still improving when the 3,000-step budget ended them.
+- **#3: right, but only just.** r4 reached 0.760, 0.5 points below r2. VAL macro-F1 moved by
+  up to 3 points between consecutive checks, so this is effectively a tie: the extra
+  regularisation neither helped nor clearly hurt.
+- **#4: right.** Peak GPU memory was 1,678 MB, 1.7× the ResNet's 969 MB, despite 2.7× fewer
+  weights. The layer-output count (1.8×) was a good guide.
+- **#5: wrong for training time, tied for inference.** Training took 8.5–8.8 s per 100 steps,
+  against 11.2 s for the ResNet (about 22 % faster); 5.7× fewer multiply-adds outweighed the
+  GPU's inefficiency on depthwise convolutions. Inference was the same (0.316 vs. 0.317 ms per
+  image).
+- **#6: wrong, narrowly.** TEST macro-F1 was 4.1 points below VAL (0.724 vs. 0.765), just
+  outside the predicted 1–4. r2 was selected at a high point of a noisy VAL curve, so its VAL
+  score is optimistic.

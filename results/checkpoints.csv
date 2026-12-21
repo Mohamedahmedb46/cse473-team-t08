@@ -8,3 +8,4 @@ baseline,bl_b1_p10_s0,https://drive.google.com/file/d/19Yfhw8dE-Do70Yf46OIxDUH0Z
 baseline,bl_b1_p10_s1,https://drive.google.com/file/d/10lDaU2oQNWSDwbICa8i0qHyejO7IoQdH/view,cb3b56dcca112584f93379e3881a2a66009828774a25617e2514a0a45cda7326,best-on-VAL weights
 baseline,bl_b1_p10_s2,https://drive.google.com/file/d/1XwBPb6_fueWxQaV8rYp0k2qQ-Xj5CkgY/view,b8803891e7691f38f333ea218a4f6ce379836bf6d39d7a657a666adcf2167622,best-on-VAL weights
 resnet,rn_r1_p100_s0,https://drive.google.com/file/d/1fsazBmd8qJv_crdzIBLEDJxALQRWVwJw/view,1fe5b0f39487dce62793beb75cbbd447c802f9092b6037106a9280557cca5f5c,"best-on-VAL weights, selected ResNet trial"
+efficient,ef_r2_p100_s0,https://drive.google.com/file/d/1VIW_be4Z-m2HNGLflab7Tg01ZUBGYk_5/view,da45df9dd0164f912dea712dfa174a58ca7b866759901354ec5dae1890738a11,"best-on-VAL weights, selected efficient network trial"
