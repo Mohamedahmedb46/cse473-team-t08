@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.data.augment import augment_batch  # noqa: E402
 from src.data.dataset import Subset, load_subset  # noqa: E402
 from src.evaluation.registry import register_evaluator  # noqa: E402
+from src.models.efficient import MBConvNet  # noqa: E402
 from src.models.resnet import ResNet, count_params  # noqa: E402
 from src.training.finetune import (  # noqa: E402
     _batch_indices,
@@ -58,6 +59,7 @@ STUDY = "classifiers"
 # name -> function(cfg) -> nn.Module. Mostafa (efficient) and Diab (ViT) add theirs here.
 MODELS: dict[str, Callable[[dict], nn.Module]] = {
     "resnet": lambda c: ResNet(width=c.get("width", 32), dropout=c.get("dropout", 0.0)),
+    "efficient": lambda c: MBConvNet(dropout=c.get("dropout", 0.0)),
 }
 
 
