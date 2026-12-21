@@ -7,3 +7,4 @@ baseline,bl_b1_p100_s0,https://drive.google.com/file/d/1KMH_rgn2EjYB33jRtPjJHUiA
 baseline,bl_b1_p10_s0,https://drive.google.com/file/d/19Yfhw8dE-Do70Yf46OIxDUH0Z6xZc0Z1/view,a34added9f4b476b5f15de23566ef7d6b195999e7df7fd818e107dd6ab3f8972,best-on-VAL weights
 baseline,bl_b1_p10_s1,https://drive.google.com/file/d/10lDaU2oQNWSDwbICa8i0qHyejO7IoQdH/view,cb3b56dcca112584f93379e3881a2a66009828774a25617e2514a0a45cda7326,best-on-VAL weights
 baseline,bl_b1_p10_s2,https://drive.google.com/file/d/1XwBPb6_fueWxQaV8rYp0k2qQ-Xj5CkgY/view,b8803891e7691f38f333ea218a4f6ce379836bf6d39d7a657a666adcf2167622,best-on-VAL weights
+resnet,rn_r1_p100_s0,https://drive.google.com/file/d/1fsazBmd8qJv_crdzIBLEDJxALQRWVwJw/view,1fe5b0f39487dce62793beb75cbbd447c802f9092b6037106a9280557cca5f5c,"best-on-VAL weights, selected ResNet trial"

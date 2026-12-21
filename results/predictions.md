@@ -156,4 +156,18 @@ connections and batch norm let all 18 layers train quickly from random weights, 
 the full 64×64 resolution in its first stage, so it sees fine detail (e.g. collie vs. Border
 collie, the classes most confused in Milestone 1).
 
-**Result (fill in after):** TBD
+**Result (filled in 2026-12-21, ResNet part; claims 1, 3 and 5 wait for the efficient network and the vision transformer):**
+Selected ResNet: **r1** (lr 0.001, weight decay 0.01, no dropout), the highest VAL macro-F1 of 4 trials.
+VAL accuracy 0.736, macro-F1 0.733; TEST (once) accuracy 0.716, macro-F1 0.710.
+
+- **#1: pending** (needs the other two classifiers).
+- **#2: right.** +8.1 points on VAL (0.733 vs. 0.652) and +11.7 on TEST (0.710 vs. 0.593)
+  over the fine-tuned encoder, the best Milestone 1 classifier.
+- **#3: pending.**
+- **#4: half right.**
+  - r1 (lr 0.001) was best, as predicted; r2 (lr 0.003) reached 0.716 with large swings.
+  - r3 (lr 0.0003) did not keep improving: early stopping ended it at step 1,600 (best 1,100, 0.667).
+  - r4 (weight decay 0.05, dropout 0.3) reached 0.615, 11.9 points lower, not within 1.5. It was
+    level with r1 at step 600 but stopped at step 1,100 after five checks without improvement,
+    so this reflects patience 5 on a noisy VAL curve rather than regularisation at convergence.
+- **#5: pending.** ResNet r1: 4.1 min training, 969 MB peak GPU memory, 0.317 ms per image.
