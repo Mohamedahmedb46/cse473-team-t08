@@ -9,3 +9,4 @@ baseline,bl_b1_p10_s1,https://drive.google.com/file/d/10lDaU2oQNWSDwbICa8i0qHyej
 baseline,bl_b1_p10_s2,https://drive.google.com/file/d/1XwBPb6_fueWxQaV8rYp0k2qQ-Xj5CkgY/view,b8803891e7691f38f333ea218a4f6ce379836bf6d39d7a657a666adcf2167622,best-on-VAL weights
 resnet,rn_r1_p100_s0,https://drive.google.com/file/d/1fsazBmd8qJv_crdzIBLEDJxALQRWVwJw/view,1fe5b0f39487dce62793beb75cbbd447c802f9092b6037106a9280557cca5f5c,"best-on-VAL weights, selected ResNet trial"
 efficient,ef_r2_p100_s0,https://drive.google.com/file/d/1VIW_be4Z-m2HNGLflab7Tg01ZUBGYk_5/view,da45df9dd0164f912dea712dfa174a58ca7b866759901354ec5dae1890738a11,"best-on-VAL weights, selected efficient network trial"
+efficient,op_adam_lr3e-3_p100_s0,https://drive.google.com/file/d/16Yadn8-smsXKvJsuePDhOffl-UPs4vbf/view,9c55ea1187123744630b93c8f6c97d472c6f9017d944f6a5f35c2ed6ce90993e,"best-on-VAL weights, best classifier of the optimiser study (efficient network)"
