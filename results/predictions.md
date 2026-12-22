@@ -283,3 +283,45 @@ more seeds):
 - Step 1 showed VAL macro-F1 moving by up to 3 points between checks and a drop of 4.1 points
   from VAL to TEST for the selected run, so seeds should differ by about a point (claim 7) and
   TEST should be lower than VAL because the best run is picked at a high point (claim 8).
+
+**Result (filled in 2026-12-22):**
+All 15 runs and the two extra seeds ran on a Tesla T4, 1,019,402 weights, code of commit
+f27d9af (the prediction was merged at 16:03 UTC, the first run started at 16:52 UTC).
+Best of the 15 by VAL macro-F1: **Adam, lr 0.003**, VAL accuracy 0.764, macro-F1 0.763
+(0.7629). Over seeds 0, 1, 2: macro-F1 0.763, 0.746, 0.758, mean 0.756 ± 0.009 (sample std).
+The best seed run (seed 0) on TEST, once: accuracy 0.744, macro-F1 0.743.
+
+| Optimiser (best lr) | VAL macro-F1 | Steps to 90 % | Time |
+|---|---|---|---|
+| Adam (0.003) | 0.763 | 2,000 | 249 s |
+| RMSprop (0.001) | 0.762 | 1,500 | 248 s |
+| NAdam (0.01) | 0.762 | 1,300 | 250 s |
+| SGD + Nesterov (0.1) | 0.755 | 1,300 | 248 s |
+| AdamW (0.003) | 0.741 | 1,200 | 241 s |
+
+- **#1: right.** The best run is Adam. But the top four optimisers are within 0.8 points
+  of each other (0.763, 0.762, 0.762, 0.755), less than the noise described under #2.
+- **#2: wrong, narrowly.** At lr 0.003 Adam, NAdam and AdamW scored 0.763, 0.752 and 0.741, a
+  spread of 2.2 points (predicted under 2). AdamW at lr 0.003 with seed 0 is the same
+  configuration as step 1's ef_r2, which scored 0.765. The same configuration and seed gave
+  0.741 this time: the two runs differ from the first check (step 100) on, so the GPU runs
+  are not repeatable bit for bit (cuDNN kernels were not set to deterministic). That 2.4-point
+  difference is larger than the seed-to-seed std (0.9) and than most gaps between optimisers.
+- **#3: wrong.** lr 0.01 was the worst of its three only for AdamW (0.641, stopped early at
+  step 1,800). For Adam it was second (0.762), and for NAdam it was the best of its three
+  (0.762).
+- **#4: wrong.** RMSprop's best lr was 0.001, the largest of its grid (0.626, 0.697, 0.762).
+  I made the grid small because of RMSprop's large first steps, and the optimum lies at or
+  beyond the edge. Likewise the best lr of SGD (0.1) and NAdam (0.01) is the largest value
+  tried, so their true optima may be higher than any value tested.
+- **#5: wrong, both parts.** The best SGD run was only 0.8 points below the best Adam run
+  (predicted 1–6). SGD needed 1,300 steps to reach 90 % of its best accuracy; Adam needed
+  the most (2,000), then RMSprop (1,500). VAL accuracy moves by several points between
+  checks, so these step counts are rough (resolution 100 steps).
+- **#6: right.** 8.0–8.4 s per 100 steps for all 15 runs (a 5 % spread); the network sets the
+  cost of a step, not the update rule.
+- **#7: right.** The standard deviation over the three seeds is 0.88 points (n − 1).
+- **#8: right.** TEST macro-F1 0.743 is 1.9 points below VAL 0.763.
+- **Score: 4 of 8.** What I got wrong in the reasoning: I expected real differences between
+  optimisers (claims 2, 3, 5), but the run-to-run noise is as large as those differences. And
+  three of the five best learning rates lie at the edge of their three-value grid.
