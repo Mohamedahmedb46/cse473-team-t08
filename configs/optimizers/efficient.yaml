@@ -1,0 +1,66 @@
+# Milestone 2, step 2: five optimisers on the selected classifier, the efficient network
+# (src/models/efficient.py, the settings of ef_r2: lr 0.003, weight decay 0.01, dropout 0).
+# Owner Mostafa. Trained from scratch with the shared script:
+#   python -m src.training.classifiers --config configs/optimizers/efficient.yaml \
+#       --trial adamw_lr3e-3 --npz /content/images.npz --ckpt-root <Drive>/checkpoints/m2
+#
+# 15 runs (5 optimisers x 3 learning rates), 100 % labels, seed 0. Then the best run is repeated
+# with seeds 1 and 2 (--seed 1, --seed 2); those runs do not count towards the 4-trial limit.
+# Everything except the optimiser, its learning rate and its weight decay is held fixed.
+#
+# Learning-rate grids, three values each, about x3 apart (even on a log scale), chosen so that
+# the middle value is the usual choice for that optimiser:
+#   sgd      0.01 / 0.03 / 0.1     momentum 0.9 makes the effective step about 10x the lr; 0.1 is
+#                                  the usual top value for CNNs with batch normalisation.
+#   rmsprop  1e-4 / 3e-4 / 1e-3    no bias correction: its first steps are about 10x larger.
+#   adam, nadam, adamw
+#            1e-3 / 3e-3 / 1e-2    centred on 3e-3, the best value of step 1 (ef_r2); the three
+#                                  share one grid so they are compared at equal learning rates.
+#
+# Library defaults for everything else (named in the report):
+#   sgd      momentum 0.9, nesterov True (the study's choice), weight decay 0
+#   rmsprop  alpha 0.99, eps 1e-8, momentum 0, centered False, weight decay 0
+#   adam     betas (0.9, 0.999), eps 1e-8, weight decay 0
+#   nadam    betas (0.9, 0.999), eps 1e-8, momentum_decay 4e-3, weight decay 0
+#   adamw    betas (0.9, 0.999), eps 1e-8, weight decay 0.01 (decoupled)
+# Constant learning rate, no schedule, no gradient clipping.
+
+study: optimizers
+model: efficient       # key in src/training/classifiers.py MODELS
+run_prefix: op         # run ids: op_<trial>_p100_s<seed>, e.g. op_adamw_lr3e-3_p100_s0
+
+base:
+  # --- fixed in every run (same as ef_r2) ---
+  dropout: 0.0
+  # --- changed per run: optimizer, lr, weight_decay (see trials) ---
+  optimizer: adamw
+  lr: 0.003
+  weight_decay: 0.01
+  # --- SHARED with the classifier study -- do not change ---
+  batch_size: 64
+  max_steps: 3000
+  eval_every: 100
+  patience: 5
+  augment: true        # flip p=0.5 + shift +-4 px, reflection padding, TRAIN only
+  seed: 0
+
+trials:
+  - {name: sgd_lr1e-2, change: {optimizer: sgd, lr: 0.01, weight_decay: 0.0}}
+  - {name: sgd_lr3e-2, change: {optimizer: sgd, lr: 0.03, weight_decay: 0.0}}
+  - {name: sgd_lr1e-1, change: {optimizer: sgd, lr: 0.1, weight_decay: 0.0}}
+
+  - {name: rmsprop_lr1e-4, change: {optimizer: rmsprop, lr: 0.0001, weight_decay: 0.0}}
+  - {name: rmsprop_lr3e-4, change: {optimizer: rmsprop, lr: 0.0003, weight_decay: 0.0}}
+  - {name: rmsprop_lr1e-3, change: {optimizer: rmsprop, lr: 0.001, weight_decay: 0.0}}
+
+  - {name: adam_lr1e-3, change: {optimizer: adam, lr: 0.001, weight_decay: 0.0}}
+  - {name: adam_lr3e-3, change: {optimizer: adam, lr: 0.003, weight_decay: 0.0}}
+  - {name: adam_lr1e-2, change: {optimizer: adam, lr: 0.01, weight_decay: 0.0}}
+
+  - {name: nadam_lr1e-3, change: {optimizer: nadam, lr: 0.001, weight_decay: 0.0}}
+  - {name: nadam_lr3e-3, change: {optimizer: nadam, lr: 0.003, weight_decay: 0.0}}
+  - {name: nadam_lr1e-2, change: {optimizer: nadam, lr: 0.01, weight_decay: 0.0}}
+
+  - {name: adamw_lr1e-3, change: {optimizer: adamw, lr: 0.001, weight_decay: 0.01}}
+  - {name: adamw_lr3e-3, change: {optimizer: adamw, lr: 0.003, weight_decay: 0.01}}
+  - {name: adamw_lr1e-2, change: {optimizer: adamw, lr: 0.01, weight_decay: 0.01}}
