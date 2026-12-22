@@ -49,8 +49,8 @@ def test_optimizer_is_adamw_with_config_values():
     opt = make_optimizer(build_model("resnet", TINY), TINY)
     assert isinstance(opt, torch.optim.AdamW)
     assert opt.param_groups[0]["lr"] == 1e-3 and opt.param_groups[0]["weight_decay"] == 0.01
-    with pytest.raises(ValueError):
-        make_optimizer(build_model("resnet", TINY), {**TINY, "optimizer": "sgd"})
+    with pytest.raises(ValueError):  # step 2 added sgd/rmsprop/adam/nadam; others still refused
+        make_optimizer(build_model("resnet", TINY), {**TINY, "optimizer": "lion"})
 
 
 def test_train_writes_full_record_then_test_only_once(tmp_path):

@@ -241,3 +241,45 @@ Peak GPU memory 1,678 MB; 0.316 ms per image.
 - **#6: wrong, narrowly.** TEST macro-F1 was 4.1 points below VAL (0.724 vs. 0.765), just
   outside the predicted 1–4. r2 was selected at a high point of a noisy VAL curve, so its VAL
   score is optimistic.
+
+### Milestone 2, five optimisers on the efficient network (SGD+Nesterov, RMSprop, Adam, NAdam, AdamW) — 2026-12-21 — Mostafa
+Written before any optimiser run. The only result known is step 1: AdamW with lr 0.003 gave
+VAL macro-F1 0.765 in 263 s (ef_r2, seed 0).
+
+**Prediction** (15 runs: three learning rates per optimiser, seed 0, then the best run with two
+more seeds):
+1. **Best optimiser.** The best of the 15 runs by VAL macro-F1 belongs to **Adam, NAdam or
+   AdamW**, not to SGD+Nesterov or RMSprop.
+2. **Adam family.** At lr 0.003, the VAL macro-F1 of Adam, NAdam and AdamW lie within **2
+   points** of each other.
+3. **Learning rate, Adam family.** For each of the three, lr 0.01 is the **worst** of its three
+   learning rates.
+4. **Learning rate, RMSprop.** RMSprop's best learning rate is 1e-4 or 3e-4, and its lr 1e-3
+   run is not its best.
+5. **SGD.** The best SGD+Nesterov run is **1 to 6 points below** the best Adam-family run on VAL
+   macro-F1, and SGD needs **more steps than any other optimiser** to reach 90 % of its own best
+   VAL accuracy (each optimiser at its best learning rate).
+6. **Time.** Training time per 100 steps is within 10 % across the five optimisers (the
+   network, not the update rule, sets the cost of a step).
+7. **Seeds.** The standard deviation of VAL macro-F1 over the three seeds of the best setting
+   is between 0.5 and 2 points.
+8. **TEST.** The TEST macro-F1 of the best seed run is 1 to 5 points below its VAL macro-F1.
+
+**Reasoning:**
+- Adam, NAdam and AdamW all divide each step by a running estimate of the gradient size, so
+  their step is about lr whatever the gradient scale; with the same lr and almost no decay
+  (0.01 x 0.003 = 3e-5 per step) they should behave almost alike (claim 2). Step 1 already
+  showed that the efficient network likes large steps (0.003 beat 0.001), so 0.01 is the
+  value most likely to overshoot (claim 3).
+- RMSprop has no bias correction and no momentum: its running average of squared gradients
+  starts at 0, so its first steps are about 10 times too large. That is why its grid is 10 times
+  smaller, and why I expect its largest value to be the least stable (claim 4).
+- SGD with momentum 0.9 and a constant lr has one step size for every weight. The weights of an
+  efficient network (depthwise filters, 1x1 layers, batch norm) have very different gradient
+  scales, so SGD should need more steps and end lower inside 3,000 steps (claim 5). Batch norm
+  makes it work at all, so I do not expect it to fail, only to trail.
+- Every optimiser does one forward and backward pass per step; the update itself is a tiny
+  part of it (claim 6).
+- Step 1 showed VAL macro-F1 moving by up to 3 points between checks and a drop of 4.1 points
+  from VAL to TEST for the selected run, so seeds should differ by about a point (claim 7) and
+  TEST should be lower than VAL because the best run is picked at a high point (claim 8).

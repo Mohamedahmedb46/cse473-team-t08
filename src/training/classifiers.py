@@ -1,7 +1,8 @@
 """Shared trainer for the three Milestone 2 classifiers (residual, efficient, vision transformer).
 
 One script for all three, so every shared rule is literally the same code: batching,
-augmentation, step budget, early stopping on VAL macro-F1, AdamW, timing and the run record.
+augmentation, step budget, early stopping on VAL macro-F1, the optimiser (AdamW in step 1,
+any of five in step 2), timing and the run record.
 Each architecture only adds itself to MODELS below and brings its own YAML config.
 
     # one tuning trial (100 % labels, seed 0); re-running the same command resumes it
@@ -69,11 +70,50 @@ def build_model(name: str, cfg: dict) -> nn.Module:
     return MODELS[name](cfg)
 
 
+# Weight decay when a config does not give one: the PyTorch default of each optimiser.
+# Only AdamW decays by default; for the others 0 is the library default (Milestone 2 step 2).
+DEFAULT_WEIGHT_DECAY = {"sgd": 0.0, "rmsprop": 0.0, "adam": 0.0, "nadam": 0.0, "adamw": 0.01}
+OPTIMIZERS = tuple(DEFAULT_WEIGHT_DECAY)
+
+
 def make_optimizer(model: nn.Module, cfg: dict) -> torch.optim.Optimizer:
-    """The team's common optimiser: AdamW, PyTorch defaults except lr and weight decay."""
-    if cfg.get("optimizer", "adamw") != "adamw":
-        raise ValueError("Milestone 2 step 1 uses AdamW for every classifier")
-    return torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    """The optimiser named by cfg["optimizer"] (default adamw), PyTorch defaults except lr,
+    weight decay and, for SGD, momentum 0.9 with Nesterov.
+
+    Step 1 (classifiers) always uses AdamW. Step 2 (optimiser study) varies it:
+      sgd     SGD, momentum 0.9, nesterov=True
+      rmsprop RMSprop, alpha 0.99, eps 1e-8, no momentum
+      adam    Adam, betas (0.9, 0.999), eps 1e-8
+      nadam   NAdam, betas (0.9, 0.999), eps 1e-8, momentum_decay 4e-3
+      adamw   AdamW, betas (0.9, 0.999), eps 1e-8, decoupled weight decay
+    """
+    name = cfg.get("optimizer", "adamw")
+    if name not in OPTIMIZERS:
+        raise ValueError(f"unknown optimizer {name!r}, expected one of {list(OPTIMIZERS)}")
+    lr = cfg["lr"]
+    wd = cfg.get("weight_decay", DEFAULT_WEIGHT_DECAY[name])
+    params = model.parameters()
+    if name == "sgd":
+        return torch.optim.SGD(params, lr=lr, momentum=0.9, nesterov=True, weight_decay=wd)
+    if name == "rmsprop":
+        return torch.optim.RMSprop(params, lr=lr, weight_decay=wd)
+    if name == "adam":
+        return torch.optim.Adam(params, lr=lr, weight_decay=wd)
+    if name == "nadam":
+        return torch.optim.NAdam(params, lr=lr, weight_decay=wd)
+    return torch.optim.AdamW(params, lr=lr, weight_decay=wd)
+
+
+def steps_to_fraction(history: list[dict], target_acc: float, fraction: float = 0.9) -> int | None:
+    """First checked step at which VAL accuracy reaches `fraction` of `target_acc`.
+
+    `target_acc` is the run's own best VAL accuracy (the reported one). VAL is only checked
+    every `eval_every` steps, so the answer is a multiple of it. None if never reached.
+    """
+    for h in history:
+        if h["val_acc"] >= fraction * target_acc:
+            return int(h["step"])
+    return None
 
 
 @torch.no_grad()
@@ -174,6 +214,7 @@ def train(cfg: dict, model_name: str, run_id: str, train_x, train_y, val_x, val_
         metrics = {
             "val_acc": val["acc"], "val_macro_f1": val["macro_f1"], "val_loss": val["loss"],
             "best_step": best_step, "steps_run": step, "stopped_early": bool(stopped),
+            "steps_to_90pct_val_acc": steps_to_fraction(history, val["acc"]),
             "n_params": count_params(model),
             "best_ckpt_sha256": sha256_file(best_path),
             "history": history,
