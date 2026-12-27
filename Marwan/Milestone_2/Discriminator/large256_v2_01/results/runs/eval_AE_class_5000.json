@@ -1,7 +1,7 @@
 {
   "method": "class",
   "n": 5000,
-  "agreement_pct": null,
+  "agreement_pct": 18.32,
   "model": "AE",
   "VAL_MSE": 0.01052041124839049,
   "decoder_ms": 0.08713598046874438,
@@ -12,5 +12,6 @@
   "gpu": "Tesla T4",
   "FID": 228.29605102539062,
   "KID": 0.2455979734659195,
-  "KID_std": 0.002578355837613344
+  "KID_std": 0.002578355837613344,
+  "classifier": "op_adam_lr3e-3_p100_s0"
 }
