@@ -156,21 +156,44 @@ connections and batch norm let all 18 layers train quickly from random weights, 
 the full 64×64 resolution in its first stage, so it sees fine detail (e.g. collie vs. Border
 collie, the classes most confused in Milestone 1).
 
-**Result (filled in 2026-12-21, ResNet part; claims 1, 3 and 5 wait for the efficient network and the vision transformer):**
+**Result (filled in 2026-12-21: ResNet part, then claims 1, 3 and 5 with the efficient network's and the vision transformer's results):**
 Selected ResNet: **r1** (lr 0.001, weight decay 0.01, no dropout), the highest VAL macro-F1 of 4 trials.
 VAL accuracy 0.736, macro-F1 0.733; TEST (once) accuracy 0.716, macro-F1 0.710.
 
-- **#1: pending** (needs the other two classifiers).
+- **#1: wrong.** The efficient network (Mostafa, selected trial ef_r2) beat the ResNet on VAL
+  macro-F1 by 3.2 points (0.765 vs. 0.733), so the ResNet is not the winner and the first part
+  of the ranking is reversed. On TEST the two are level: 0.724 vs. 0.710, a 1.3-point gap that
+  is smaller than the standard error of about 2 points for 500 TEST images, with one seed each.
+  The vision transformer (Diab, trial V1) finished last, as predicted: VAL macro-F1 0.556,
+  TEST 0.503. The full ranking is efficient network > ResNet > vision transformer.
+  - Where my reasoning went wrong: I took 2.7× fewer weights (1,019,402 vs. 2,797,610) to mean
+    too little capacity. With 11,700 images and about 16 epochs, the smaller network was not
+    held back. Its best trial (lr 0.003) peaked at step 2,500 and used the whole 3,000-step
+    budget, while the ResNet's best trial (lr 0.001) peaked at step 1,700 and was stopped
+    early at step 2,200 on a noisy VAL curve.
 - **#2: right.** +8.1 points on VAL (0.733 vs. 0.652) and +11.7 on TEST (0.710 vs. 0.593)
   over the fine-tuned encoder, the best Milestone 1 classifier.
-- **#3: pending.**
+- **#3: right.** The vision transformer finished last, with VAL macro-F1 0.556, 7.8 points below
+  the Milestone 1 supervised baseline (0.634); TEST macro-F1 0.503 against the baseline's 0.576.
+  It was trained with its own script (same rules, different batch order); its numbers are from
+  its report draft, as its runs are not on `main` yet.
 - **#4: half right.**
   - r1 (lr 0.001) was best, as predicted; r2 (lr 0.003) reached 0.716 with large swings.
   - r3 (lr 0.0003) did not keep improving: early stopping ended it at step 1,600 (best 1,100, 0.667).
   - r4 (weight decay 0.05, dropout 0.3) reached 0.615, 11.9 points lower, not within 1.5. It was
     level with r1 at step 600 but stopped at step 1,100 after five checks without improvement,
     so this reflects patience 5 on a noisy VAL curve rather than regularisation at convergence.
-- **#5: pending.** ResNet r1: 4.1 min training, 969 MB peak GPU memory, 0.317 ms per image.
+- **#5: wrong.** The efficient network, not the ResNet, has the highest peak GPU memory and the
+  longest total training time. The ResNet is only the slowest per training step. The vision
+  transformer used the least of both (358 MiB, 143 s for 3,000 steps, 4.8 s per 100 steps).
+  - **Memory:** 969 MB for the ResNet vs. 1,678 MB for the efficient network (1.7×). Weights
+    are not what fills memory; the layer outputs kept for the backward pass are. Every MBConv
+    block widens its input 6× at 64×64 and 32×32, so my "full 64×64 maps in the first stage"
+    argument applied even more strongly to the efficient network.
+  - **Training time:** 247 s for the ResNet vs. 263 s for the efficient network, but only
+    because the ResNet stopped early at 2,200 steps while the efficient network ran all 3,000.
+    Per 100 steps the ResNet is slower: 11.2 s vs. 8.8 s.
+  - **Inference:** the same, 0.317 vs. 0.316 ms per image.
 
 ### Milestone 2, efficient network from scratch (MBConv blocks) — 2026-12-21 — Mostafa
 Written before any efficient-network training. The ResNet results above were already known
@@ -325,3 +348,33 @@ The best seed run (seed 0) on TEST, once: accuracy 0.744, macro-F1 0.743.
 - **Score: 4 of 8.** What I got wrong in the reasoning: I expected real differences between
   optimisers (claims 2, 3, 5), but the run-to-run noise is as large as those differences. And
   three of the five best learning rates lie at the edge of their three-value grid.
+
+### Usefulness of generated images at 10 % of the labels (Milestone 2, step 5) — 2026-12-27 — Abobakr
+**What was already known:** this is a rerun. Ziad ran step 5 on 2026-12-22 with the first 117 images
+of each class instead of the team's fixed 10 % list, and with a separate training loop. I had seen those
+results before writing this: VAL macro-F1 0.526 ± 0.024 at ratio 0 and 0.470 ± 0.005 at ratio 1; TEST
+macro-F1 0.491 ± 0.013 and 0.438 ± 0.030. So this predicts whether the result holds under the team
+rules; it is not a blind prediction. It was written before any of the six new runs.
+
+**Setup:** efficient network, Adam lr 0.003, the shared trainer, seeds 0, 1, 2. Ratio 0: the 1,170 images
+of `splits/train_labelled_10pct_seed473.csv`. Ratio 1: the same images + 1,170 generated ones, from
+diagonal class Gaussians fitted on those 1,170 images only and decoded by the Milestone 1 autoencoder.
+
+**Prediction:**
+1. **Generated images will hurt.** Mean VAL macro-F1 at ratio 1 will be 2 to 8 points below ratio 0, and
+   the gap will be larger than the larger of the two standard deviations.
+2. **TEST will point the same way:** mean TEST macro-F1 will be lower at ratio 1.
+3. **Level at ratio 0:** mean VAL macro-F1 will be between 0.50 and 0.58, far below the 0.756 of the same
+   network and optimiser setting at 100 % of the labels.
+
+**Reasoning:**
+- The generated images are blurry, and the best classifier recognises the requested class in only
+  18 % of them (chance is 10 %). At ratio 1 about half of every batch is such images, so many
+  labels teach the network little or something wrong.
+- They add little new information: the class Gaussians are fitted on the same 1,170 images the
+  classifier already sees, and 117 codes per class give a rough estimate in 256 dimensions.
+- The step budget is the same, so at ratio 1 the network sees each real image about half as often.
+- Changing the 10 % list and the training loop should move the level by a few points, but not
+  the direction.
+
+**Result (fill in after):**
