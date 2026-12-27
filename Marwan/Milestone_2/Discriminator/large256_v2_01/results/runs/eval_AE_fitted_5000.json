@@ -1,0 +1,16 @@
+{
+  "method": "fitted",
+  "n": 5000,
+  "agreement_pct": null,
+  "model": "AE",
+  "VAL_MSE": 0.01052041124839049,
+  "decoder_ms": 0.08713598046874438,
+  "seconds": null,
+  "peak_MB": null,
+  "parameters": 3481539,
+  "D_parameters": 0,
+  "gpu": "Tesla T4",
+  "FID": 234.54676818847656,
+  "KID": 0.258294016122818,
+  "KID_std": 0.002633728552609682
+}

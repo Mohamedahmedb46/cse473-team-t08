@@ -1,0 +1,21 @@
+{
+  "member": "Marwan",
+  "seed": 0,
+  "commit": null,
+  "config": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "epochs": 20,
+    "batch": 64
+  },
+  "gpu": "Tesla T4",
+  "seconds": 5.74763719000066,
+  "peak_MB": 880.505344,
+  "failures": [],
+  "status": "completed",
+  "epoch": 20,
+  "VAL": {
+    "accuracy": 0.39461538195610046,
+    "macro_F1": 0.3871381929663119
+  }
+}
