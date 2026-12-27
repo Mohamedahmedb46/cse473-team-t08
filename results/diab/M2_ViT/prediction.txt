@@ -1,0 +1,2 @@
+Diab — pre-training hypothesis
+A residual CNN may perform well because local image features are especially useful on this small dataset. ViT may learn global relationships but may require more training data. An efficient CNN may have lower computational cost.

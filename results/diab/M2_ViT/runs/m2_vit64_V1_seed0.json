@@ -1,0 +1,70 @@
+{
+  "run_id": "m2_vit64_V1_seed0",
+  "member": "Diab",
+  "source_fingerprint": "1bda4356f2585ec26d1144b242cbdd64789e14700332f76e8f9122db6048ea84",
+  "config": {
+    "architecture": {
+      "patch_size": 8,
+      "embed_dim": 192,
+      "depth": 6,
+      "heads": 3,
+      "mlp_dim": 512,
+      "dropout": 0.1,
+      "num_classes": 10
+    },
+    "training": {
+      "batch_size": 64,
+      "max_steps": 3000,
+      "val_every": 100,
+      "patience": 5,
+      "min_delta": 0.0,
+      "seed": 0,
+      "optimizer": "AdamW",
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "scheduler": "constant",
+      "precision": "float32",
+      "flip_prob": 0.5,
+      "shift_px": 4,
+      "normalization": "float32_div255",
+      "drop_last": false,
+      "lr": 0.0003
+    },
+    "dataset_sha256": "370ea09bd07adef7fe6b8a43a02821e3bd0df338bddac80aa6e3b0ce0bc6022d",
+    "source_sha256": {
+      "vit64.py": "387648572f9def7d69b39269012381f0f0d4652743175ca774bd79af8ccc33d6",
+      "vit_experiment.py": "1e8c00237c295d1dc8b96474213d3a94aed9fe3180ffa8c65885448c9a0a9673"
+    },
+    "label_fraction": 1.0
+  },
+  "seed": 0,
+  "gpu": "Tesla T4",
+  "hardware_sessions": [
+    {
+      "gpu": "Tesla T4",
+      "source_fingerprint": "1bda4356f2585ec26d1144b242cbdd64789e14700332f76e8f9122db6048ea84",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0"
+    }
+  ],
+  "status": "completed",
+  "trainable_params": 2129866,
+  "params": 2129866,
+  "training_time_s": 142.86596066399898,
+  "peak_memory_mib": 358.17138671875,
+  "step": 3000,
+  "best_step": 2900,
+  "best_val_macro_f1": 0.556429168269331,
+  "best_val": {
+    "loss": 1.3104285724346454,
+    "accuracy": 0.5646153846153846,
+    "macro_f1": 0.556429168269331
+  },
+  "best_checkpoint": "/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V1_seed0_best.pth",
+  "checkpoint_sha256": "eca442ccfd04bc5a4a17009f2e6fa8135dbf0d55d144315987c9b39a52947694",
+  "stop_reason": "step_budget"
+}

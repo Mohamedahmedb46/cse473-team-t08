@@ -1,0 +1,5 @@
+run_id,checkpoint,sha256
+m2_vit64_V1_seed0,/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V1_seed0_best.pth,eca442ccfd04bc5a4a17009f2e6fa8135dbf0d55d144315987c9b39a52947694
+m2_vit64_V2_seed0,/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V2_seed0_best.pth,6ac7c4f940bed7e3a93df44e1594460dd4722aec531c4147070d2a4379e3135b
+m2_vit64_V3_seed0,/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V3_seed0_best.pth,5e007a3e080114b2b00eace61b834358fea64aebb4aa9fd5c76f6da403108bd7
+m2_vit64_V4_seed0,/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V4_seed0_best.pth,93f8930192d8f24fcfbe8eb16be82f1a3ade0b3f30ca70f600c5ac33f7fee260

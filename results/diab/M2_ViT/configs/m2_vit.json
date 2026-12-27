@@ -1,0 +1,39 @@
+{
+  "architecture": {
+    "patch_size": 8,
+    "embed_dim": 192,
+    "depth": 6,
+    "heads": 3,
+    "mlp_dim": 512,
+    "dropout": 0.1,
+    "num_classes": 10
+  },
+  "common_training": {
+    "batch_size": 64,
+    "max_steps": 3000,
+    "val_every": 100,
+    "patience": 5,
+    "min_delta": 0.0,
+    "seed": 0,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "scheduler": "constant",
+    "precision": "float32",
+    "flip_prob": 0.5,
+    "shift_px": 4,
+    "normalization": "float32_div255",
+    "drop_last": false
+  },
+  "tuning": {
+    "V1": 0.0003,
+    "V2": 0.0001,
+    "V3": 0.001,
+    "V4": "Best V1-V3 LR; same settings, dropout=0.2"
+  },
+  "dataset_sha256": "370ea09bd07adef7fe6b8a43a02821e3bd0df338bddac80aa6e3b0ce0bc6022d"
+}

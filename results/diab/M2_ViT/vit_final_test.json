@@ -1,0 +1,15 @@
+{
+  "selection": {
+    "run_id": "m2_vit64_V1_seed0",
+    "checkpoint": "/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V1_seed0_best.pth",
+    "sha256": "eca442ccfd04bc5a4a17009f2e6fa8135dbf0d55d144315987c9b39a52947694",
+    "criterion": "highest VAL macro-F1"
+  },
+  "test": {
+    "loss": 1.379263454437256,
+    "accuracy": 0.524,
+    "macro_f1": 0.5030879560804336,
+    "inference_ms_per_image": 0.20426109399977577
+  },
+  "hardware": "Tesla T4"
+}
