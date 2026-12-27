@@ -1,0 +1,16 @@
+{
+  "method": "normal",
+  "n": 5000,
+  "agreement_pct": null,
+  "model": "AE_GAN",
+  "VAL_MSE": 0.01054866889348397,
+  "decoder_ms": 0.048927525781117254,
+  "seconds": 77.21524903099998,
+  "peak_MB": 2479.36,
+  "parameters": 3481539,
+  "D_parameters": 2763777,
+  "gpu": "Tesla T4",
+  "FID": 240.45101928710938,
+  "KID": 0.2617020606994629,
+  "KID_std": 0.002959012519568205
+}
