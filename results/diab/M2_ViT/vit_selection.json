@@ -1,0 +1,6 @@
+{
+  "run_id": "m2_vit64_V1_seed0",
+  "checkpoint": "/content/drive/MyDrive/CSE473 Team T08 - VAE-GAN ImageNet Project/results/Diab/M2_ViT/checkpoints/m2_vit64_V1_seed0_best.pth",
+  "sha256": "eca442ccfd04bc5a4a17009f2e6fa8135dbf0d55d144315987c9b39a52947694",
+  "criterion": "highest VAL macro-F1"
+}

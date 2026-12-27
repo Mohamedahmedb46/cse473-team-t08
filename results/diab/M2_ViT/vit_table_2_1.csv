@@ -1,0 +1,2 @@
+model,run_id,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1,params,trainable_params,training_time_s,peak_gpu_mib,inference_ms_per_image,training_gpu,inference_gpu
+ViT64,m2_vit64_V1_seed0,0.5646153846153846,0.556429168269331,0.524,0.5030879560804336,2129866,2129866,142.86596066399898,358.17138671875,0.20426109399977577,Tesla T4,Tesla T4
