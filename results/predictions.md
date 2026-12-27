@@ -377,4 +377,26 @@ diagonal class Gaussians fitted on those 1,170 images only and decoded by the Mi
 - Changing the 10 % list and the training loop should move the level by a few points, but not
   the direction.
 
-**Result (fill in after):**
+**Result (filled in 2026-12-28):**
+Six runs on a Tesla T4 with the shared trainer (`us_ratio<0|1>_p10_s<0|1|2>`), mean ± sample std
+over three seeds, in %:
+
+| | Ratio 0 (real only) | Ratio 1 (real + generated) | Gap |
+|---|---|---|---|
+| VAL accuracy | 55.33 ± 1.35 | 53.13 ± 2.04 | −2.21 |
+| VAL macro-F1 | 55.02 ± 1.39 | 53.19 ± 1.96 | −1.83 |
+| TEST accuracy | 53.40 ± 0.60 | 51.13 ± 1.30 | −2.27 |
+| TEST macro-F1 | 52.84 ± 0.78 | 51.04 ± 0.94 | −1.80 |
+
+- **#1: wrong, narrowly.** Ratio 1 was lower, as predicted, but by 1.8 points on VAL macro-F1, not
+  2 to 8. That is smaller than the larger standard deviation (1.96), so by our rule it is a tie.
+- **#2: right.** Mean TEST macro-F1 was 1.8 points lower at ratio 1, more than the larger standard
+  deviation (0.94).
+- **#3: right.** VAL macro-F1 at ratio 0 was 0.550, inside 0.50–0.58.
+- **Score: 2 of 3.** Generated images did not help. Ratio 1 was lower for all three seeds on both VAL
+  and TEST macro-F1, so a small harm is likely, but with three seeds VAL macro-F1 does not show it
+  clearly.
+- **Compared with the first version of step 5** (gaps of −5.6 on VAL and −5.3 on TEST macro-F1): the
+  direction is the same, but the harm is about a third as large. I expected the change of 10 % list
+  and training loop to move the level, not the gap. The two versions differ in both, so the runs do
+  not show which one caused it.
